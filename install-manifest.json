@@ -1,0 +1,870 @@
+{
+  "trellis_version": "0.6.17",
+  "files": [
+    {
+      "source": "overlay/.agents/skills/research-tree-markdown/SKILL.md",
+      "destination": ".agents/skills/research-tree-markdown/SKILL.md"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-before-dev/SKILL.md",
+      "destination": ".agents/skills/trellis-before-dev/SKILL.md",
+      "upstream_sha256": "00c9d1c83bc318e91b27a019bc954c2957cfad907ff20d854b596f16cad2c0f3"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-brainstorm/SKILL.md",
+      "destination": ".agents/skills/trellis-brainstorm/SKILL.md",
+      "upstream_sha256": "17d9bf209730c14f584eb97f38198d0683ad3f8da982d9a6e6d4e84c853f9a94"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-break-loop/SKILL.md",
+      "destination": ".agents/skills/trellis-break-loop/SKILL.md",
+      "upstream_sha256": "f5a93699832f29dee443b53c135a7459519b371f689af191d15c29e8ee5c7bde"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-channel/SKILL.md",
+      "destination": ".agents/skills/trellis-channel/SKILL.md",
+      "upstream_sha256": "ff84801c511a736da018b4b1149348ebc9a16b7fc18d905ec10cfa7acbf269a3"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-channel/references/command-reference.md",
+      "destination": ".agents/skills/trellis-channel/references/command-reference.md",
+      "upstream_sha256": "c4df3d940d89814310bfdaded20e84dd1d6b96786f6772688de7a123338d3c8e"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-channel/references/forum.md",
+      "destination": ".agents/skills/trellis-channel/references/forum.md",
+      "upstream_sha256": "407db39e8ebde47cea8637e3069bdb3d76ba42b43ed1d08ba97a56f26dbcfcb4"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-channel/references/progress-debugging.md",
+      "destination": ".agents/skills/trellis-channel/references/progress-debugging.md",
+      "upstream_sha256": "93b021fd8d5d3d4ee54952c40424ab91ca57c2ab8032bfbfc3b5c5e22f1464cd"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-channel/references/workers.md",
+      "destination": ".agents/skills/trellis-channel/references/workers.md",
+      "upstream_sha256": "d4481b2858bca82050cb8d131916da8a2ccc3857f199cdb9ced8bb41d592e2a7"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-channel/references/workflows.md",
+      "destination": ".agents/skills/trellis-channel/references/workflows.md",
+      "upstream_sha256": "0782d602efde6e94a7d7d7950fd605eedc9a1f5a523908284e76b628fd618fd4"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-check/SKILL.md",
+      "destination": ".agents/skills/trellis-check/SKILL.md",
+      "upstream_sha256": "dfb0600e95c19c7a83200465b6a92a5514ec9778ba4083efa881bed541cc74a8"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-continue/SKILL.md",
+      "destination": ".agents/skills/trellis-continue/SKILL.md",
+      "upstream_sha256": "2b948434883636a1f1e2a4ad5b8a3d7dc2edc93ed05da6bca82882e8c024e22b"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-finish-work/SKILL.md",
+      "destination": ".agents/skills/trellis-finish-work/SKILL.md",
+      "upstream_sha256": "161060fbcd44f787440d3a5c297a9f5223ea7774bb3021a50e376875a9ac5b2d"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/SKILL.md",
+      "destination": ".agents/skills/trellis-meta/SKILL.md",
+      "upstream_sha256": "ee7bcfd0023def62688339c4b63c50f2fbeea12a34eb89e8bb63a992b58cb168"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/customize-local/add-project-local-conventions.md",
+      "destination": ".agents/skills/trellis-meta/references/customize-local/add-project-local-conventions.md",
+      "upstream_sha256": "86009ccb5d0373f399582da0bc570c4e5c6053c3c764857424ff93384f0e04e5"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/customize-local/change-agents.md",
+      "destination": ".agents/skills/trellis-meta/references/customize-local/change-agents.md",
+      "upstream_sha256": "4216ac3cc570038fd8ce3319a85932bb537fea9e0a7f4d11fa315cfa645c9c85"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/customize-local/change-context-loading.md",
+      "destination": ".agents/skills/trellis-meta/references/customize-local/change-context-loading.md",
+      "upstream_sha256": "350d319dc1ab99609ddbf52cf8c06c71bd97ba1a29ce2eac8b97d0bb192938bf"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/customize-local/change-hooks.md",
+      "destination": ".agents/skills/trellis-meta/references/customize-local/change-hooks.md",
+      "upstream_sha256": "4c18b134f05d5ba1609c517ec94c97c9442b5f0670aa2211c487c31ed2a4f358"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/customize-local/change-skills-or-commands.md",
+      "destination": ".agents/skills/trellis-meta/references/customize-local/change-skills-or-commands.md",
+      "upstream_sha256": "5b942e9f512e049a75e8dd9e8cc4d49786f6da61b22afc82bb447acf808f9fe2"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/customize-local/change-spec-structure.md",
+      "destination": ".agents/skills/trellis-meta/references/customize-local/change-spec-structure.md",
+      "upstream_sha256": "31eccaad7097d96e66a45c1b4caea1ba4f2e54b7814184c3ebf82c87dafc4841"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/customize-local/change-task-lifecycle.md",
+      "destination": ".agents/skills/trellis-meta/references/customize-local/change-task-lifecycle.md",
+      "upstream_sha256": "60ff9efb93604b87a461a4af30322d76750402a51e40f31531a7ff88d309996d"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/customize-local/change-workflow.md",
+      "destination": ".agents/skills/trellis-meta/references/customize-local/change-workflow.md",
+      "upstream_sha256": "43fa780a2ca580de121b10893d49b99f978873deebbf45008c466e5ac6651519"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/customize-local/overview.md",
+      "destination": ".agents/skills/trellis-meta/references/customize-local/overview.md",
+      "upstream_sha256": "ce8f09e9f93ce9a48500763fb3a4db2b3908a5fbf4f985ab71dacebb404cf8f4"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/local-architecture/bundled-skills.md",
+      "destination": ".agents/skills/trellis-meta/references/local-architecture/bundled-skills.md",
+      "upstream_sha256": "aa6a0bf83060205ee4ea621c467fb900a7db06b4476a4ad472cc4e248c887389"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/local-architecture/context-injection.md",
+      "destination": ".agents/skills/trellis-meta/references/local-architecture/context-injection.md",
+      "upstream_sha256": "b1ebaac467bf0195e2a21f2f8492a8b7c91ff3e0f9312f853468cda0255df1c7"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/local-architecture/generated-files.md",
+      "destination": ".agents/skills/trellis-meta/references/local-architecture/generated-files.md",
+      "upstream_sha256": "7eb2d452eddb4f4226f7578c2ec6d5ee0434ed172ba4c36107cc8bdff7554dc6"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/local-architecture/multi-agent-channel.md",
+      "destination": ".agents/skills/trellis-meta/references/local-architecture/multi-agent-channel.md",
+      "upstream_sha256": "56e5070474aeca872e2d70c46feea5aaafecd3d3ec052c3f7b1877358dca62e9"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/local-architecture/overview.md",
+      "destination": ".agents/skills/trellis-meta/references/local-architecture/overview.md",
+      "upstream_sha256": "50638fd9eaaba2e0edf2f2a84d920578d5b2fb7934031b174e417d3dc510b2a6"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/local-architecture/spec-system.md",
+      "destination": ".agents/skills/trellis-meta/references/local-architecture/spec-system.md",
+      "upstream_sha256": "b8d8a6a0888b44a232c8f50161b9e20e903cf621ad7be4021715ab6fab226f47"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/local-architecture/task-system.md",
+      "destination": ".agents/skills/trellis-meta/references/local-architecture/task-system.md",
+      "upstream_sha256": "b154568e74f1c738a51633df9f2503f416b3afa5f309325224422162e0b707e4"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/local-architecture/workflow.md",
+      "destination": ".agents/skills/trellis-meta/references/local-architecture/workflow.md",
+      "upstream_sha256": "cfcdc6e4468a5d9c816e929fcca01640cd41cfdaaa4824118b40a8e460c927b6"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/local-architecture/workspace-memory.md",
+      "destination": ".agents/skills/trellis-meta/references/local-architecture/workspace-memory.md",
+      "upstream_sha256": "e6427b46aba744563c2444b30df4043cd856561b7709ec2dece26095416421fd"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/platform-files/agents.md",
+      "destination": ".agents/skills/trellis-meta/references/platform-files/agents.md",
+      "upstream_sha256": "b806b1f0de6dfc74720014aee15ede767a58925b2b3b964f2e557ed39a65bbc0"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/platform-files/hooks-and-settings.md",
+      "destination": ".agents/skills/trellis-meta/references/platform-files/hooks-and-settings.md",
+      "upstream_sha256": "91e9855e418673bcd7770411e24e28390738b123532eef000beba0a29cf154e1"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/platform-files/overview.md",
+      "destination": ".agents/skills/trellis-meta/references/platform-files/overview.md",
+      "upstream_sha256": "1aec9087ccedd56a213af877b5db474131aa4b4789b6ac0e8da73b058aa43bd4"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/platform-files/platform-map.md",
+      "destination": ".agents/skills/trellis-meta/references/platform-files/platform-map.md",
+      "upstream_sha256": "3c0d4546461c06d1aaf006276e34e250e0ca7bbb5b853fb45c58114cebca4042"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-meta/references/platform-files/skills-and-commands.md",
+      "destination": ".agents/skills/trellis-meta/references/platform-files/skills-and-commands.md",
+      "upstream_sha256": "e39831d860bd27a04e7757f7bd941ab83b3c5b11ad4460cec03975b655f26cc3"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-session-insight/SKILL.md",
+      "destination": ".agents/skills/trellis-session-insight/SKILL.md",
+      "upstream_sha256": "c9e58477f71987750f025ee967ca6663ccbbede8a352506bc2f4232a356deb12"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-session-insight/references/cli-quick-reference.md",
+      "destination": ".agents/skills/trellis-session-insight/references/cli-quick-reference.md",
+      "upstream_sha256": "3f2dd664868f4b7f90b4800868bb34eaf8ed81246d1adaf5f4da34d1387765e3"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-session-insight/references/triggering-patterns.md",
+      "destination": ".agents/skills/trellis-session-insight/references/triggering-patterns.md",
+      "upstream_sha256": "121ecd23be83d1567e8ce15c366a81073d7a2b1d3ad616fce235c07ca1f1cc20"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-spec-bootstrap/SKILL.md",
+      "destination": ".agents/skills/trellis-spec-bootstrap/SKILL.md",
+      "upstream_sha256": "97bfa68c06cebb558eb4464bc1b81f7d2d56040d75baa8de1ee5ad90cca0196a"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-spec-bootstrap/references/mcp-setup.md",
+      "destination": ".agents/skills/trellis-spec-bootstrap/references/mcp-setup.md",
+      "upstream_sha256": "df542fc8f279edd38046d26a7c8151804b708f57b24d4aa2733cea587a88c65e"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-spec-bootstrap/references/repository-analysis.md",
+      "destination": ".agents/skills/trellis-spec-bootstrap/references/repository-analysis.md",
+      "upstream_sha256": "0dae98d774f6e34559b9f3442888ac43e3a8af110c37cbefc49ce256986858b6"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-spec-bootstrap/references/spec-task-planning.md",
+      "destination": ".agents/skills/trellis-spec-bootstrap/references/spec-task-planning.md",
+      "upstream_sha256": "ef493d028c3b0807a8a534bb71fb92a68129f273db763ad27ceb464a522e799d"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-spec-bootstrap/references/spec-writing.md",
+      "destination": ".agents/skills/trellis-spec-bootstrap/references/spec-writing.md",
+      "upstream_sha256": "e9800fe9ed4a4cd87062ea1829cf2caa8d170ec15e141678a6a30e74c497f47d"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-start/SKILL.md",
+      "destination": ".agents/skills/trellis-start/SKILL.md",
+      "upstream_sha256": "79a5ba7a2aff3c72e06d7f4cd6942dc4f4f4092dd40f9c8e94f1838024a81e4d"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-update-spec/SKILL.md",
+      "destination": ".agents/skills/trellis-update-spec/SKILL.md",
+      "upstream_sha256": "003ce08a3404aeb50998029392c4d4e57b626edf526d3ebd585032bb92dcbb96"
+    },
+    {
+      "source": "overlay/.claude/agents/trellis-check.md",
+      "destination": ".claude/agents/trellis-check.md",
+      "upstream_sha256": "9e48342243f311d55386f8fb42933945e87aba73d5ade547133aa98345a06128"
+    },
+    {
+      "source": "overlay/.claude/agents/trellis-implement.md",
+      "destination": ".claude/agents/trellis-implement.md",
+      "upstream_sha256": "73b56b3047c0e852382c4630aa181fb847d1e5ea1f63459dac4bf728f43fd097"
+    },
+    {
+      "source": "overlay/.claude/agents/trellis-research.md",
+      "destination": ".claude/agents/trellis-research.md",
+      "upstream_sha256": "add4aa4259ded425b04ec992802c646490352bb4eb3730a7ab450beea87d4faa"
+    },
+    {
+      "source": "overlay/.claude/commands/trellis/continue.md",
+      "destination": ".claude/commands/trellis/continue.md",
+      "upstream_sha256": "4ed3a1ca2fe58fe28e54ed3b5518649e01636cee482860a807337d75811f8ecb"
+    },
+    {
+      "source": "overlay/.claude/commands/trellis/finish-work.md",
+      "destination": ".claude/commands/trellis/finish-work.md",
+      "upstream_sha256": "d6aa570ab684f57e4845de2d84a1ff6d9f0908e04c5a56e14fd70ae739c369fc"
+    },
+    {
+      "source": "overlay/.claude/hooks/inject-subagent-context.py",
+      "destination": ".claude/hooks/inject-subagent-context.py",
+      "upstream_sha256": "022d41a9b6f5dba45bc284a466206fbefedf93f2504a6fe30141ec91c3fbc1ae"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-before-dev/SKILL.md",
+      "destination": ".claude/skills/trellis-before-dev/SKILL.md",
+      "upstream_sha256": "00c9d1c83bc318e91b27a019bc954c2957cfad907ff20d854b596f16cad2c0f3"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-brainstorm/SKILL.md",
+      "destination": ".claude/skills/trellis-brainstorm/SKILL.md",
+      "upstream_sha256": "17d9bf209730c14f584eb97f38198d0683ad3f8da982d9a6e6d4e84c853f9a94"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-break-loop/SKILL.md",
+      "destination": ".claude/skills/trellis-break-loop/SKILL.md",
+      "upstream_sha256": "f5a93699832f29dee443b53c135a7459519b371f689af191d15c29e8ee5c7bde"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-channel/SKILL.md",
+      "destination": ".claude/skills/trellis-channel/SKILL.md",
+      "upstream_sha256": "ff84801c511a736da018b4b1149348ebc9a16b7fc18d905ec10cfa7acbf269a3"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-channel/references/command-reference.md",
+      "destination": ".claude/skills/trellis-channel/references/command-reference.md",
+      "upstream_sha256": "c4df3d940d89814310bfdaded20e84dd1d6b96786f6772688de7a123338d3c8e"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-channel/references/forum.md",
+      "destination": ".claude/skills/trellis-channel/references/forum.md",
+      "upstream_sha256": "407db39e8ebde47cea8637e3069bdb3d76ba42b43ed1d08ba97a56f26dbcfcb4"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-channel/references/progress-debugging.md",
+      "destination": ".claude/skills/trellis-channel/references/progress-debugging.md",
+      "upstream_sha256": "93b021fd8d5d3d4ee54952c40424ab91ca57c2ab8032bfbfc3b5c5e22f1464cd"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-channel/references/workers.md",
+      "destination": ".claude/skills/trellis-channel/references/workers.md",
+      "upstream_sha256": "d4481b2858bca82050cb8d131916da8a2ccc3857f199cdb9ced8bb41d592e2a7"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-channel/references/workflows.md",
+      "destination": ".claude/skills/trellis-channel/references/workflows.md",
+      "upstream_sha256": "0782d602efde6e94a7d7d7950fd605eedc9a1f5a523908284e76b628fd618fd4"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-check/SKILL.md",
+      "destination": ".claude/skills/trellis-check/SKILL.md",
+      "upstream_sha256": "dfb0600e95c19c7a83200465b6a92a5514ec9778ba4083efa881bed541cc74a8"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-continue/SKILL.md",
+      "destination": ".claude/skills/trellis-continue/SKILL.md"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-finish-work/SKILL.md",
+      "destination": ".claude/skills/trellis-finish-work/SKILL.md"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/SKILL.md",
+      "destination": ".claude/skills/trellis-meta/SKILL.md",
+      "upstream_sha256": "ee7bcfd0023def62688339c4b63c50f2fbeea12a34eb89e8bb63a992b58cb168"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/customize-local/add-project-local-conventions.md",
+      "destination": ".claude/skills/trellis-meta/references/customize-local/add-project-local-conventions.md",
+      "upstream_sha256": "86009ccb5d0373f399582da0bc570c4e5c6053c3c764857424ff93384f0e04e5"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/customize-local/change-agents.md",
+      "destination": ".claude/skills/trellis-meta/references/customize-local/change-agents.md",
+      "upstream_sha256": "4216ac3cc570038fd8ce3319a85932bb537fea9e0a7f4d11fa315cfa645c9c85"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/customize-local/change-context-loading.md",
+      "destination": ".claude/skills/trellis-meta/references/customize-local/change-context-loading.md",
+      "upstream_sha256": "350d319dc1ab99609ddbf52cf8c06c71bd97ba1a29ce2eac8b97d0bb192938bf"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/customize-local/change-hooks.md",
+      "destination": ".claude/skills/trellis-meta/references/customize-local/change-hooks.md",
+      "upstream_sha256": "4c18b134f05d5ba1609c517ec94c97c9442b5f0670aa2211c487c31ed2a4f358"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/customize-local/change-skills-or-commands.md",
+      "destination": ".claude/skills/trellis-meta/references/customize-local/change-skills-or-commands.md",
+      "upstream_sha256": "5b942e9f512e049a75e8dd9e8cc4d49786f6da61b22afc82bb447acf808f9fe2"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/customize-local/change-spec-structure.md",
+      "destination": ".claude/skills/trellis-meta/references/customize-local/change-spec-structure.md",
+      "upstream_sha256": "31eccaad7097d96e66a45c1b4caea1ba4f2e54b7814184c3ebf82c87dafc4841"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/customize-local/change-task-lifecycle.md",
+      "destination": ".claude/skills/trellis-meta/references/customize-local/change-task-lifecycle.md",
+      "upstream_sha256": "60ff9efb93604b87a461a4af30322d76750402a51e40f31531a7ff88d309996d"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/customize-local/change-workflow.md",
+      "destination": ".claude/skills/trellis-meta/references/customize-local/change-workflow.md",
+      "upstream_sha256": "43fa780a2ca580de121b10893d49b99f978873deebbf45008c466e5ac6651519"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/customize-local/overview.md",
+      "destination": ".claude/skills/trellis-meta/references/customize-local/overview.md",
+      "upstream_sha256": "ce8f09e9f93ce9a48500763fb3a4db2b3908a5fbf4f985ab71dacebb404cf8f4"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/local-architecture/bundled-skills.md",
+      "destination": ".claude/skills/trellis-meta/references/local-architecture/bundled-skills.md",
+      "upstream_sha256": "aa6a0bf83060205ee4ea621c467fb900a7db06b4476a4ad472cc4e248c887389"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/local-architecture/context-injection.md",
+      "destination": ".claude/skills/trellis-meta/references/local-architecture/context-injection.md",
+      "upstream_sha256": "b1ebaac467bf0195e2a21f2f8492a8b7c91ff3e0f9312f853468cda0255df1c7"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/local-architecture/generated-files.md",
+      "destination": ".claude/skills/trellis-meta/references/local-architecture/generated-files.md",
+      "upstream_sha256": "7eb2d452eddb4f4226f7578c2ec6d5ee0434ed172ba4c36107cc8bdff7554dc6"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/local-architecture/multi-agent-channel.md",
+      "destination": ".claude/skills/trellis-meta/references/local-architecture/multi-agent-channel.md",
+      "upstream_sha256": "56e5070474aeca872e2d70c46feea5aaafecd3d3ec052c3f7b1877358dca62e9"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/local-architecture/overview.md",
+      "destination": ".claude/skills/trellis-meta/references/local-architecture/overview.md",
+      "upstream_sha256": "50638fd9eaaba2e0edf2f2a84d920578d5b2fb7934031b174e417d3dc510b2a6"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/local-architecture/spec-system.md",
+      "destination": ".claude/skills/trellis-meta/references/local-architecture/spec-system.md",
+      "upstream_sha256": "b8d8a6a0888b44a232c8f50161b9e20e903cf621ad7be4021715ab6fab226f47"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/local-architecture/task-system.md",
+      "destination": ".claude/skills/trellis-meta/references/local-architecture/task-system.md",
+      "upstream_sha256": "b154568e74f1c738a51633df9f2503f416b3afa5f309325224422162e0b707e4"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/local-architecture/workflow.md",
+      "destination": ".claude/skills/trellis-meta/references/local-architecture/workflow.md",
+      "upstream_sha256": "cfcdc6e4468a5d9c816e929fcca01640cd41cfdaaa4824118b40a8e460c927b6"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/local-architecture/workspace-memory.md",
+      "destination": ".claude/skills/trellis-meta/references/local-architecture/workspace-memory.md",
+      "upstream_sha256": "e6427b46aba744563c2444b30df4043cd856561b7709ec2dece26095416421fd"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/platform-files/agents.md",
+      "destination": ".claude/skills/trellis-meta/references/platform-files/agents.md",
+      "upstream_sha256": "b806b1f0de6dfc74720014aee15ede767a58925b2b3b964f2e557ed39a65bbc0"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/platform-files/hooks-and-settings.md",
+      "destination": ".claude/skills/trellis-meta/references/platform-files/hooks-and-settings.md",
+      "upstream_sha256": "91e9855e418673bcd7770411e24e28390738b123532eef000beba0a29cf154e1"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/platform-files/overview.md",
+      "destination": ".claude/skills/trellis-meta/references/platform-files/overview.md",
+      "upstream_sha256": "1aec9087ccedd56a213af877b5db474131aa4b4789b6ac0e8da73b058aa43bd4"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/platform-files/platform-map.md",
+      "destination": ".claude/skills/trellis-meta/references/platform-files/platform-map.md",
+      "upstream_sha256": "3c0d4546461c06d1aaf006276e34e250e0ca7bbb5b853fb45c58114cebca4042"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-meta/references/platform-files/skills-and-commands.md",
+      "destination": ".claude/skills/trellis-meta/references/platform-files/skills-and-commands.md",
+      "upstream_sha256": "e39831d860bd27a04e7757f7bd941ab83b3c5b11ad4460cec03975b655f26cc3"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-session-insight/SKILL.md",
+      "destination": ".claude/skills/trellis-session-insight/SKILL.md",
+      "upstream_sha256": "c9e58477f71987750f025ee967ca6663ccbbede8a352506bc2f4232a356deb12"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-session-insight/references/cli-quick-reference.md",
+      "destination": ".claude/skills/trellis-session-insight/references/cli-quick-reference.md",
+      "upstream_sha256": "3f2dd664868f4b7f90b4800868bb34eaf8ed81246d1adaf5f4da34d1387765e3"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-session-insight/references/triggering-patterns.md",
+      "destination": ".claude/skills/trellis-session-insight/references/triggering-patterns.md",
+      "upstream_sha256": "121ecd23be83d1567e8ce15c366a81073d7a2b1d3ad616fce235c07ca1f1cc20"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-spec-bootstrap/SKILL.md",
+      "destination": ".claude/skills/trellis-spec-bootstrap/SKILL.md",
+      "upstream_sha256": "97bfa68c06cebb558eb4464bc1b81f7d2d56040d75baa8de1ee5ad90cca0196a"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-spec-bootstrap/references/mcp-setup.md",
+      "destination": ".claude/skills/trellis-spec-bootstrap/references/mcp-setup.md",
+      "upstream_sha256": "df542fc8f279edd38046d26a7c8151804b708f57b24d4aa2733cea587a88c65e"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-spec-bootstrap/references/repository-analysis.md",
+      "destination": ".claude/skills/trellis-spec-bootstrap/references/repository-analysis.md",
+      "upstream_sha256": "0dae98d774f6e34559b9f3442888ac43e3a8af110c37cbefc49ce256986858b6"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-spec-bootstrap/references/spec-task-planning.md",
+      "destination": ".claude/skills/trellis-spec-bootstrap/references/spec-task-planning.md",
+      "upstream_sha256": "ef493d028c3b0807a8a534bb71fb92a68129f273db763ad27ceb464a522e799d"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-spec-bootstrap/references/spec-writing.md",
+      "destination": ".claude/skills/trellis-spec-bootstrap/references/spec-writing.md",
+      "upstream_sha256": "e9800fe9ed4a4cd87062ea1829cf2caa8d170ec15e141678a6a30e74c497f47d"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-start/SKILL.md",
+      "destination": ".claude/skills/trellis-start/SKILL.md"
+    },
+    {
+      "source": "overlay/.claude/skills/trellis-update-spec/SKILL.md",
+      "destination": ".claude/skills/trellis-update-spec/SKILL.md",
+      "upstream_sha256": "d975db7af166578488958751ae2c56edb827a68bddb569aa27acc3453f64e610"
+    },
+    {
+      "source": "overlay/.codex/agents/trellis-check.toml",
+      "destination": ".codex/agents/trellis-check.toml",
+      "upstream_sha256": "206fd96a8aa17e95ed344cc435661d597093ece571671f298ca64490422fffe0"
+    },
+    {
+      "source": "overlay/.codex/agents/trellis-implement.toml",
+      "destination": ".codex/agents/trellis-implement.toml",
+      "upstream_sha256": "388fb8f39797e0ee6cf4db447c859c79b4ac15f531f7e1e3c68c1d1d71a1c188"
+    },
+    {
+      "source": "overlay/.codex/agents/trellis-research.toml",
+      "destination": ".codex/agents/trellis-research.toml",
+      "upstream_sha256": "4435ce73197ba1d29d40359a3279b6423f7e4f559a449f934c016808090066c4"
+    },
+    {
+      "source": "overlay/.codex/hooks/inject-subagent-context.py",
+      "destination": ".codex/hooks/inject-subagent-context.py",
+      "upstream_sha256": "022d41a9b6f5dba45bc284a466206fbefedf93f2504a6fe30141ec91c3fbc1ae"
+    },
+    {
+      "source": "overlay/.opencode/agents/trellis-check.md",
+      "destination": ".opencode/agents/trellis-check.md",
+      "upstream_sha256": "ab0dd630f34c1ace0ce15180ffb0f6de919a75262e21bbece93ccbac9d9bc709"
+    },
+    {
+      "source": "overlay/.opencode/agents/trellis-implement.md",
+      "destination": ".opencode/agents/trellis-implement.md",
+      "upstream_sha256": "6d0647915518ad8441ac5eae5c965a6b8dde23ff3a336b0b8dc31aad50212bfc"
+    },
+    {
+      "source": "overlay/.opencode/agents/trellis-research.md",
+      "destination": ".opencode/agents/trellis-research.md",
+      "upstream_sha256": "2c5135aefe280fd4508554e58c64bd13f5f9fe58b8bb25393e68496b29bfae4e"
+    },
+    {
+      "source": "overlay/.opencode/commands/trellis/continue.md",
+      "destination": ".opencode/commands/trellis/continue.md",
+      "upstream_sha256": "7c0abfcd5fb5db050e68c0f4c0f352737158ae7092784948155dba16a71be5e2"
+    },
+    {
+      "source": "overlay/.opencode/commands/trellis/finish-work.md",
+      "destination": ".opencode/commands/trellis/finish-work.md",
+      "upstream_sha256": "d6aa570ab684f57e4845de2d84a1ff6d9f0908e04c5a56e14fd70ae739c369fc"
+    },
+    {
+      "source": "overlay/.opencode/commands/trellis/start.md",
+      "destination": ".opencode/commands/trellis/start.md",
+      "upstream_sha256": "2327765aaa7d5147e8eaad7b529c7bd18b874aac2e292c761393933088a70d6b"
+    },
+    {
+      "source": "overlay/.opencode/plugins/inject-subagent-context.js",
+      "destination": ".opencode/plugins/inject-subagent-context.js",
+      "upstream_sha256": "48c2e19d5d9c3fedc006e7ce12eb792bbe5193760290c2a588bed3f9cccacc4f"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-before-dev/SKILL.md",
+      "destination": ".opencode/skills/trellis-before-dev/SKILL.md",
+      "upstream_sha256": "00c9d1c83bc318e91b27a019bc954c2957cfad907ff20d854b596f16cad2c0f3"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-brainstorm/SKILL.md",
+      "destination": ".opencode/skills/trellis-brainstorm/SKILL.md",
+      "upstream_sha256": "17d9bf209730c14f584eb97f38198d0683ad3f8da982d9a6e6d4e84c853f9a94"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-break-loop/SKILL.md",
+      "destination": ".opencode/skills/trellis-break-loop/SKILL.md",
+      "upstream_sha256": "f5a93699832f29dee443b53c135a7459519b371f689af191d15c29e8ee5c7bde"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-channel/SKILL.md",
+      "destination": ".opencode/skills/trellis-channel/SKILL.md",
+      "upstream_sha256": "ff84801c511a736da018b4b1149348ebc9a16b7fc18d905ec10cfa7acbf269a3"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-channel/references/command-reference.md",
+      "destination": ".opencode/skills/trellis-channel/references/command-reference.md",
+      "upstream_sha256": "c4df3d940d89814310bfdaded20e84dd1d6b96786f6772688de7a123338d3c8e"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-channel/references/forum.md",
+      "destination": ".opencode/skills/trellis-channel/references/forum.md",
+      "upstream_sha256": "407db39e8ebde47cea8637e3069bdb3d76ba42b43ed1d08ba97a56f26dbcfcb4"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-channel/references/progress-debugging.md",
+      "destination": ".opencode/skills/trellis-channel/references/progress-debugging.md",
+      "upstream_sha256": "93b021fd8d5d3d4ee54952c40424ab91ca57c2ab8032bfbfc3b5c5e22f1464cd"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-channel/references/workers.md",
+      "destination": ".opencode/skills/trellis-channel/references/workers.md",
+      "upstream_sha256": "d4481b2858bca82050cb8d131916da8a2ccc3857f199cdb9ced8bb41d592e2a7"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-channel/references/workflows.md",
+      "destination": ".opencode/skills/trellis-channel/references/workflows.md",
+      "upstream_sha256": "0782d602efde6e94a7d7d7950fd605eedc9a1f5a523908284e76b628fd618fd4"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-check/SKILL.md",
+      "destination": ".opencode/skills/trellis-check/SKILL.md",
+      "upstream_sha256": "dfb0600e95c19c7a83200465b6a92a5514ec9778ba4083efa881bed541cc74a8"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-continue/SKILL.md",
+      "destination": ".opencode/skills/trellis-continue/SKILL.md"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-finish-work/SKILL.md",
+      "destination": ".opencode/skills/trellis-finish-work/SKILL.md"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/SKILL.md",
+      "destination": ".opencode/skills/trellis-meta/SKILL.md",
+      "upstream_sha256": "ee7bcfd0023def62688339c4b63c50f2fbeea12a34eb89e8bb63a992b58cb168"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/customize-local/add-project-local-conventions.md",
+      "destination": ".opencode/skills/trellis-meta/references/customize-local/add-project-local-conventions.md",
+      "upstream_sha256": "86009ccb5d0373f399582da0bc570c4e5c6053c3c764857424ff93384f0e04e5"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/customize-local/change-agents.md",
+      "destination": ".opencode/skills/trellis-meta/references/customize-local/change-agents.md",
+      "upstream_sha256": "4216ac3cc570038fd8ce3319a85932bb537fea9e0a7f4d11fa315cfa645c9c85"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/customize-local/change-context-loading.md",
+      "destination": ".opencode/skills/trellis-meta/references/customize-local/change-context-loading.md",
+      "upstream_sha256": "350d319dc1ab99609ddbf52cf8c06c71bd97ba1a29ce2eac8b97d0bb192938bf"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/customize-local/change-hooks.md",
+      "destination": ".opencode/skills/trellis-meta/references/customize-local/change-hooks.md",
+      "upstream_sha256": "4c18b134f05d5ba1609c517ec94c97c9442b5f0670aa2211c487c31ed2a4f358"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/customize-local/change-skills-or-commands.md",
+      "destination": ".opencode/skills/trellis-meta/references/customize-local/change-skills-or-commands.md",
+      "upstream_sha256": "5b942e9f512e049a75e8dd9e8cc4d49786f6da61b22afc82bb447acf808f9fe2"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/customize-local/change-spec-structure.md",
+      "destination": ".opencode/skills/trellis-meta/references/customize-local/change-spec-structure.md",
+      "upstream_sha256": "31eccaad7097d96e66a45c1b4caea1ba4f2e54b7814184c3ebf82c87dafc4841"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/customize-local/change-task-lifecycle.md",
+      "destination": ".opencode/skills/trellis-meta/references/customize-local/change-task-lifecycle.md",
+      "upstream_sha256": "60ff9efb93604b87a461a4af30322d76750402a51e40f31531a7ff88d309996d"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/customize-local/change-workflow.md",
+      "destination": ".opencode/skills/trellis-meta/references/customize-local/change-workflow.md",
+      "upstream_sha256": "43fa780a2ca580de121b10893d49b99f978873deebbf45008c466e5ac6651519"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/customize-local/overview.md",
+      "destination": ".opencode/skills/trellis-meta/references/customize-local/overview.md",
+      "upstream_sha256": "ce8f09e9f93ce9a48500763fb3a4db2b3908a5fbf4f985ab71dacebb404cf8f4"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/local-architecture/bundled-skills.md",
+      "destination": ".opencode/skills/trellis-meta/references/local-architecture/bundled-skills.md",
+      "upstream_sha256": "aa6a0bf83060205ee4ea621c467fb900a7db06b4476a4ad472cc4e248c887389"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/local-architecture/context-injection.md",
+      "destination": ".opencode/skills/trellis-meta/references/local-architecture/context-injection.md",
+      "upstream_sha256": "b1ebaac467bf0195e2a21f2f8492a8b7c91ff3e0f9312f853468cda0255df1c7"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/local-architecture/generated-files.md",
+      "destination": ".opencode/skills/trellis-meta/references/local-architecture/generated-files.md",
+      "upstream_sha256": "7eb2d452eddb4f4226f7578c2ec6d5ee0434ed172ba4c36107cc8bdff7554dc6"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/local-architecture/multi-agent-channel.md",
+      "destination": ".opencode/skills/trellis-meta/references/local-architecture/multi-agent-channel.md",
+      "upstream_sha256": "56e5070474aeca872e2d70c46feea5aaafecd3d3ec052c3f7b1877358dca62e9"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/local-architecture/overview.md",
+      "destination": ".opencode/skills/trellis-meta/references/local-architecture/overview.md",
+      "upstream_sha256": "50638fd9eaaba2e0edf2f2a84d920578d5b2fb7934031b174e417d3dc510b2a6"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/local-architecture/spec-system.md",
+      "destination": ".opencode/skills/trellis-meta/references/local-architecture/spec-system.md",
+      "upstream_sha256": "b8d8a6a0888b44a232c8f50161b9e20e903cf621ad7be4021715ab6fab226f47"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/local-architecture/task-system.md",
+      "destination": ".opencode/skills/trellis-meta/references/local-architecture/task-system.md",
+      "upstream_sha256": "b154568e74f1c738a51633df9f2503f416b3afa5f309325224422162e0b707e4"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/local-architecture/workflow.md",
+      "destination": ".opencode/skills/trellis-meta/references/local-architecture/workflow.md",
+      "upstream_sha256": "cfcdc6e4468a5d9c816e929fcca01640cd41cfdaaa4824118b40a8e460c927b6"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/local-architecture/workspace-memory.md",
+      "destination": ".opencode/skills/trellis-meta/references/local-architecture/workspace-memory.md",
+      "upstream_sha256": "e6427b46aba744563c2444b30df4043cd856561b7709ec2dece26095416421fd"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/platform-files/agents.md",
+      "destination": ".opencode/skills/trellis-meta/references/platform-files/agents.md",
+      "upstream_sha256": "b806b1f0de6dfc74720014aee15ede767a58925b2b3b964f2e557ed39a65bbc0"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/platform-files/hooks-and-settings.md",
+      "destination": ".opencode/skills/trellis-meta/references/platform-files/hooks-and-settings.md",
+      "upstream_sha256": "91e9855e418673bcd7770411e24e28390738b123532eef000beba0a29cf154e1"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/platform-files/overview.md",
+      "destination": ".opencode/skills/trellis-meta/references/platform-files/overview.md",
+      "upstream_sha256": "1aec9087ccedd56a213af877b5db474131aa4b4789b6ac0e8da73b058aa43bd4"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/platform-files/platform-map.md",
+      "destination": ".opencode/skills/trellis-meta/references/platform-files/platform-map.md",
+      "upstream_sha256": "3c0d4546461c06d1aaf006276e34e250e0ca7bbb5b853fb45c58114cebca4042"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-meta/references/platform-files/skills-and-commands.md",
+      "destination": ".opencode/skills/trellis-meta/references/platform-files/skills-and-commands.md",
+      "upstream_sha256": "e39831d860bd27a04e7757f7bd941ab83b3c5b11ad4460cec03975b655f26cc3"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-session-insight/SKILL.md",
+      "destination": ".opencode/skills/trellis-session-insight/SKILL.md",
+      "upstream_sha256": "c9e58477f71987750f025ee967ca6663ccbbede8a352506bc2f4232a356deb12"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-session-insight/references/cli-quick-reference.md",
+      "destination": ".opencode/skills/trellis-session-insight/references/cli-quick-reference.md",
+      "upstream_sha256": "3f2dd664868f4b7f90b4800868bb34eaf8ed81246d1adaf5f4da34d1387765e3"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-session-insight/references/triggering-patterns.md",
+      "destination": ".opencode/skills/trellis-session-insight/references/triggering-patterns.md",
+      "upstream_sha256": "121ecd23be83d1567e8ce15c366a81073d7a2b1d3ad616fce235c07ca1f1cc20"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-spec-bootstrap/SKILL.md",
+      "destination": ".opencode/skills/trellis-spec-bootstrap/SKILL.md",
+      "upstream_sha256": "97bfa68c06cebb558eb4464bc1b81f7d2d56040d75baa8de1ee5ad90cca0196a"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-spec-bootstrap/references/mcp-setup.md",
+      "destination": ".opencode/skills/trellis-spec-bootstrap/references/mcp-setup.md",
+      "upstream_sha256": "df542fc8f279edd38046d26a7c8151804b708f57b24d4aa2733cea587a88c65e"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-spec-bootstrap/references/repository-analysis.md",
+      "destination": ".opencode/skills/trellis-spec-bootstrap/references/repository-analysis.md",
+      "upstream_sha256": "0dae98d774f6e34559b9f3442888ac43e3a8af110c37cbefc49ce256986858b6"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-spec-bootstrap/references/spec-task-planning.md",
+      "destination": ".opencode/skills/trellis-spec-bootstrap/references/spec-task-planning.md",
+      "upstream_sha256": "ef493d028c3b0807a8a534bb71fb92a68129f273db763ad27ceb464a522e799d"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-spec-bootstrap/references/spec-writing.md",
+      "destination": ".opencode/skills/trellis-spec-bootstrap/references/spec-writing.md",
+      "upstream_sha256": "e9800fe9ed4a4cd87062ea1829cf2caa8d170ec15e141678a6a30e74c497f47d"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-start/SKILL.md",
+      "destination": ".opencode/skills/trellis-start/SKILL.md"
+    },
+    {
+      "source": "overlay/.opencode/skills/trellis-update-spec/SKILL.md",
+      "destination": ".opencode/skills/trellis-update-spec/SKILL.md",
+      "upstream_sha256": "d975db7af166578488958751ae2c56edb827a68bddb569aa27acc3453f64e610"
+    },
+    {
+      "source": "overlay/.trellis/agents/check.md",
+      "destination": ".trellis/agents/check.md",
+      "upstream_sha256": "edb4f57361407249a53bf5998ebf91c40d2b969e826a2c5e1b4e813a08bcb175"
+    },
+    {
+      "source": "overlay/.trellis/agents/implement.md",
+      "destination": ".trellis/agents/implement.md",
+      "upstream_sha256": "66e25ad046c94869442834bc3cdfbd5a9a7412d3ff54561d64d2886552c27e87"
+    },
+    {
+      "source": "overlay/.trellis/workflow.md",
+      "destination": ".trellis/workflow.md",
+      "upstream_sha256": "eb4508a4f6792f3d53705c1f9e7d21807dabd774543bd7b01f56372a704f6ad0"
+    },
+    {
+      "source": "overlay/research-conventions.md",
+      "destination": "AGENTS.md",
+      "mode": "append-agents-block"
+    },
+    {
+      "source": "specs/research/core/index.md",
+      "destination": ".trellis/spec/research/core/index.md"
+    },
+    {
+      "source": "overlay/.kiro/agents/trellis.json",
+      "destination": ".kiro/agents/trellis.json",
+      "upstream_sha256": "ceea23d3e3e84433695c977eaf876c3bd093e03ac44993991b6301da8bf893c4"
+    },
+    {
+      "source": "overlay/.kiro/agents/trellis-implement.json",
+      "destination": ".kiro/agents/trellis-implement.json",
+      "upstream_sha256": "9d048c3cb23d90efb9e741e39e4c0c83feb45f01ad21d7d1051313d7543353da"
+    },
+    {
+      "source": "overlay/.kiro/agents/trellis-check.json",
+      "destination": ".kiro/agents/trellis-check.json",
+      "upstream_sha256": "00a8a83fa8bc96001dcb143f0b3fc4ad636909d236916650dd045bdfe5e13bd1"
+    },
+    {
+      "source": "overlay/.kiro/agents/trellis-research.json",
+      "destination": ".kiro/agents/trellis-research.json",
+      "upstream_sha256": "686fa06162215f994d1aabc76afa8e3ae2f85baed1f9483fb21552db7eb791e6"
+    },
+    {
+      "source": "overlay/.kiro/hooks/research-trellis.json",
+      "destination": ".kiro/hooks/research-trellis.json"
+    },
+    {
+      "source": "overlay/.kiro/hooks/trellis-workflow-state.kiro.hook",
+      "destination": ".kiro/hooks/trellis-workflow-state.kiro.hook",
+      "upstream_sha256": "8dce13de116796a28fc42cb49ef68dff09bad2469204013aed4ab73dbaf02506"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-before-dev/SKILL.md",
+      "destination": ".kiro/skills/trellis-before-dev/SKILL.md",
+      "upstream_sha256": "00c9d1c83bc318e91b27a019bc954c2957cfad907ff20d854b596f16cad2c0f3"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-brainstorm/SKILL.md",
+      "destination": ".kiro/skills/trellis-brainstorm/SKILL.md",
+      "upstream_sha256": "17d9bf209730c14f584eb97f38198d0683ad3f8da982d9a6e6d4e84c853f9a94"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-break-loop/SKILL.md",
+      "destination": ".kiro/skills/trellis-break-loop/SKILL.md",
+      "upstream_sha256": "f5a93699832f29dee443b53c135a7459519b371f689af191d15c29e8ee5c7bde"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-check/SKILL.md",
+      "destination": ".kiro/skills/trellis-check/SKILL.md",
+      "upstream_sha256": "dfb0600e95c19c7a83200465b6a92a5514ec9778ba4083efa881bed541cc74a8"
+    },
+    {
+      "source": "overlay/.kiro/skills/trellis-continue/SKILL.md",
+      "destination": ".kiro/skills/trellis-continue/SKILL.md",
+      "upstream_sha256": "7588493bffb62220ce6945eb30cfc0aabdce50dc0fc60cb5e00fc6fd6bf34ed8"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-finish-work/SKILL.md",
+      "destination": ".kiro/skills/trellis-finish-work/SKILL.md",
+      "upstream_sha256": "486d56ad2d8f05e232a017e739e5f11ab6b5fc8f2d70b305ecb9aa402fe83087"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-update-spec/SKILL.md",
+      "destination": ".kiro/skills/trellis-update-spec/SKILL.md",
+      "upstream_sha256": "1001a178f92d606d850c5ba2891e0c417da50d3a6646f915fd51201abed8fcc6"
+    },
+    {
+      "source": "overlay/.kiro/skills/trellis-start/SKILL.md",
+      "destination": ".kiro/skills/trellis-start/SKILL.md"
+    }
+  ]
+}

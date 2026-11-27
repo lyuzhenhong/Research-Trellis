@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "enabled": false,
+  "name": "trellis-workflow-state",
+  "description": "Legacy placeholder. The automatic workflow state hook lives in research-trellis.json.",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "python3 -c \"pass\"",
+    "timeout": 30
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "developer": "your-name",
+  "trellis_version": "0.6.17",
+  "overlay_source": "bundled",
+  "overlay_ref": "bundled",
+  "trellis_agents": ["codex", "claude", "opencode", "droid", "kiro", "pi"],
+  "skills_agents": ["codex", "claude-code", "opencode", "droid", "kiro-cli", "pi"],
+  "skills_source": "$HOME/skills",
+  "skills_version": "1.8.1",
+  "skills_mode": "copy",
+  "skills_exclude": ["trellis-*", "Archived/*"]
+}

@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Research-Trellis session context",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "python3 .kiro/hooks/session-start.py"
+      },
+      "timeout": 30
+    },
+    {
+      "name": "Research-Trellis workflow state",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "python3 .kiro/hooks/inject-workflow-state.py"
+      },
+      "timeout": 15
+    }
+  ]
+}
