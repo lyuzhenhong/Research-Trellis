@@ -2,7 +2,7 @@
 
 **A lightweight, research-oriented overlay on official [Trellis 0.6.17](https://www.npmjs.com/package/@mindfoldhq/trellis/v/0.6.17) for cross-agent task continuity, subagent role separation, and context governance in long-horizon theoretical and computational research.**
 
-[中文完整文档（Detailed Documentation in Chinese）](#一键初始化) · [Provenance & License (AGPL-3.0-only)](NOTICE.md)
+[中文完整文档（Detailed Documentation in Chinese）](#为什么需要-research-trellis) · [Provenance & License (AGPL-3.0-only)](NOTICE.md)
 
 ## Why Research-Trellis?
 
@@ -83,7 +83,43 @@ research-setup init /path/to/your-research-project
 
 ---
 
-在官方 Trellis **0.6.17** 上安装面向长程理论与计算科研的跨 Agent 接力、子代理分工与上下文治理工作流。重点解决多工具切换（如 Codex 额度耗尽后切到 OpenCode / Claude Code 继续同一课题）时的断点恢复与上下文丢失问题，同时去除原版面向软件开发的强制 lint、type-check、PR 审核和七章节接口规范：科研推导、文献与运行记录留在项目自己的研究目录（由 `research-tree-markdown` 等个人 Skills 管理），Trellis 负责任务边界、按清单注入 `implement` / `check` / `research` 子代理上下文，并通过精简的 `handoff.md` 与 `trellis-continue` 实现跨会话、跨客户端无损接续——不强加固定 `Phase_*` 目录，也不把暂停、换模型或结束会话当作任务完成。
+## 为什么需要 Research-Trellis
+
+长程理论物理与科学计算课题很少能在单次会话或单一订阅内完成。实际科研中，研究者经常在 **Codex、Claude Code、OpenCode（接入 DeepSeek / Kimi / GLM 等）、Kiro、Factory Droid、Pi** 等多个本地客户端之间切换——既是为了让不同模型分别承担「执行实现」与「独立审查」，也是应对高强度推理下额度耗尽或上下文窗口见底的现实需求。
+
+在真实课题推进中，这会暴露出三类反复出现的痛点：
+
+1. **跨客户端中途接力断档（例如 Codex 额度跑完，需要让 OpenCode 临时接力的尴尬场景）：** 各客户端的对话历史与活跃任务指针彼此隔离，突发性的额度耗尽往往来不及让原模型整理交接摘要。缺乏落盘检查点机制时，在 OpenCode 或 Claude Code 中新接手的 Agent 只能「盲开」——要么重复运行已经通过的高成本计算，要么把尚未分析的中间模拟产出误当成已验证的物理结论，甚至偏离原本授权的研究范围。
+2. **单模型同源盲区 vs. 异构多 Agent 协作：** 科研与纯软件开发的关键差别在于「代码能跑通不等于物理结论正确，数学式子形式合理也不等于推导成立」。让同一个会话既推公式、写数值脚本又自己检查，极易产生同源的符号、单位、度规约定或代数错误。拆分为职责隔离的子代理（`implement`、`check`、`research`）并搭配异构模型交叉检验能够更早暴露隐含错误——前提是每个子代理拿到的都是精确裁剪的任务边界与研究记录，而不是空白上下文或整仓噪音。
+3. **现成软件工程脚手架在科研场景中的水土不服：** 包括原版 Trellis 在内的主流编排框架默认面向软件功能开发——预设 `frontend` / `backend` 分层，强制要求 lint / type-check / PR 门禁与七章节接口契约，甚至在会话退出时自动关闭任务；其底层子代理上下文注入 Hook 还会强塞软件交付提示词，不仅干扰推导与数值验证，还会架空项目自有的科研记录工作流（如 `research-tree-markdown`）。
+
+`Research-Trellis` 在保留官方 [Trellis 0.6.17](https://www.npmjs.com/package/@mindfoldhq/trellis/v/0.6.17) 任务生命周期、按需上下文清单与平台 Hook 机制的基础上，剥离纯软件开发仪式，形成清晰的三层分工：
+
+- **异构客户端层（随时切换）：** Codex / OpenCode / Claude Code / Kiro 等按任务阶段与可用额度灵活接力；
+- **过程治理与接力层（`Research-Trellis`）：** 管理当前允许做什么（`prd.md`）、按清单向子代理注入上下文（`implement.jsonl` / `check.jsonl`）、维护跨端断点快照（`handoff.md`）；
+- **持久科研知识层（项目自有研究目录）：** 假设前提、公式推导、模拟脚本、运行日志与证据标签留在项目原有目录（由 `research-tree-markdown` 等个人科研 Skills 管理）。
+
+## 核心机制与科研工作流
+
+### 1. 检查点驱动的跨客户端无损接力（`handoff.md` + `trellis-continue`）
+- **中断前里程碑落盘：** 每完成一次产生实质结论的推导、分析或数值运行（以及启动长耗时作业或暂停前），先把持久科学结果写入项目研究记录，再将 `.trellis/tasks/<task>/handoff.md` 覆写为精简（`<60` 行）的执行快照：任务目标与授权边界、已完成项（附路径与证据标签）、精确断点（运行脚本、PID／作业号、日志路径）、有序的下一步动作及未验证注意点。
+- **确定性跨工具接管：** 由于活跃任务指针（`.trellis/.runtime/sessions/`）仅限单客户端会话，接手的新客户端（如在 Codex 中断后用 OpenCode 接力）通过 `trellis-continue` 绑定原任务目录，优先读取 `handoff.md`，核对交接时间戳之后的 `git status` / `git log` 与新生成产物（未核验的后继产物默认按 `Inferred` 处理），从精确断点继续推进而不重复已验证工作。
+- **暂停或换模型 ≠ 任务完成：** 结束会话或切换 Agent 时任务保持 `in_progress`；仅在研究者明确确认验收后才执行完成与归档流程。
+
+### 2. 职责隔离的原生科研子代理与去冗余上下文 Hook
+- 在 Claude Code、Codex、OpenCode 与 Kiro 上提供三类原生科研子代理：
+  - `trellis-research`：只读检索代理，查阅项目笔记、运行日志与外部文献，将带出处的调研结果与证据状态写入 `{TASK_DIR}/research/*.md`，不直接改动项目代码或主笔记。
+  - `trellis-implement`：受控执行代理，严格在 `prd.md` 授权边界内执行获批的推导、模拟或代码步骤（拦截未授权的 `git commit` / `push`、擅自扩写研究范围或未批准的高成本大规模算例）。
+  - `trellis-check`：独立审查代理，对照 `prd.md` 与 `.trellis/spec/research/core/index.md` 审计推导过程（正负号、量纲、对称性、极限情况）、文献溯源及数值稳定性／重启一致性，支持为 `implement` 与 `check` 分配异构模型（例如编码模型负责实现、强推理模型负责独立核查）。
+- **底层 Hook 端到端对齐：** 同步重写 `workflow.md`、核心 Trellis Skills、Agent 定义以及各平台子代理上下文注入 Hook（`.claude/hooks/inject-subagent-context.py`、`.codex/hooks/inject-subagent-context.py`、`.opencode/plugins/inject-subagent-context.js` 及 Kiro IDE 1.x / CLI V3 `v1` Hooks），使子代理精确接收 `implement.jsonl` / `check.jsonl` 上下文，彻底去除与科研冲突的 `Run lint and typecheck` 或七章节 PR 提示。
+
+### 3. Trellis 与个人科研 Skills 的清晰边界
+- **单一科学事实源：** 科学假设、推导过程、模拟契约与运行日志保留在项目自有目录中，不强加固定 `Phase_*` 目录重命名或僵化的数学模板。
+- **`AGENTS.md` 双托管块路由：** 在官方 `TRELLIS` 托管区旁追加独立的 `RESEARCH-TRELLIS` 托管区（安全兼容后续 `trellis update`），明确 `.agents/skills/` 同时承载 Trellis Skills 与个人科研 Skills——科研记录维护路由给 `research-tree-markdown`，任务范围、审批门槛与交接归 Trellis 管理。
+
+### 4. 一键事务化多平台安装与安全回滚（`research-setup`）
+- **离体暂存组装（`init`、`add-agents`、`--dry-run`）：** 在临时目录中完成 Git 初始化、个人 Skills 筛选安装（支持 `$HOME/skills` 或 `github:OWNER/REPO`，自动排除 `Archived/*` 并保护完整版个人 `research-tree-markdown` 不被内置简版覆盖）、官方 Trellis 0.6.17 初始化、`00-bootstrap-guidelines` 清理及 `.gitignore` 审计，校验通过后再写入目标项目。
+- **平台独立选择与回滚收据：** 支持独立指定 `--trellis-agents` 与 `--skills-agents`（默认启用 Claude Code、Codex、OpenCode、Factory Droid、Kiro、Pi，同时兼容 Cursor、Devin、Kilo Code），提供 SHA-256 预检冲突报告与 `.research-trellis-backups/` 恢复收据。
 
 ## 一键初始化
 
@@ -119,7 +155,7 @@ research-setup init . \
 
 - 默认使用当前初始化器工作副本随附的 Overlay 快照。报告列出内容指纹。可通过 `--overlay-source` 选择本地 Git 工作副本或 `github:OWNER/REPO`，用 `--overlay-ref` 固定完整提交 SHA 或 tag。选择 tag 时报告解析到的 SHA。升级时先预览并审阅冲突。
 - 默认从 `$HOME/skills` 选取含 `SKILL.md` 的目录。目录名须与 Skill 的 `name` 一致。`skills_exclude` 支持匹配名称或来源相对路径的 glob，默认排除 `trellis-*` 和 `Archived/*`。重复传 `--skills-exclude GLOB` 可替换这组规则。
-- `--skills-source github:OWNER/REPO#TAG_OR_SHA` 支持 GitHub 来源（例如 `--skills-source github:lyuzhenhong/Research-Skills`）。也可省略 `#TAG_OR_SHA` 使用来源仓库的默认分支，锁文件会记录实际检出的提交。`--skills-agents none` 跳过个人 Skills。
+- `--skills-source github:OWNER/REPO#TAG_OR_SHA` 支持 GitHub 来源。也可省略 `#TAG_OR_SHA` 使用来源仓库的默认分支，锁文件会记录实际检出的提交。`--skills-agents none` 跳过个人 Skills。
 - `copy` 使用 Skills CLI 的复制模式。通用平台共用 `.agents/skills`，Claude Code、Devin 和 Kiro CLI 有各自的安装目录。`symlink` 在 `.agents/skills` 保存项目内副本，其他目录使用相对链接。校验覆盖脚本的执行位与文件树，包括 references 和 scripts。支持与 Skills 1.8.1 一致的过滤规则（如 `metadata.json` 与 Python 缓存），遇到源 Skill 内部的链接会报错供审阅。
 
 固定已验证的 Overlay 提交示例。
