@@ -1,7 +1,5 @@
 # Research-Trellis
 
-> [ResearchTree](https://github.com/lyuzhenhong/ResearchTree) · **Research-Trellis** · [Research-Skills](https://github.com/lyuzhenhong/Research-Skills) · [BlackHole-Env-Agent](https://github.com/lyuzhenhong/BlackHole-Env-Agent)
-
 **A research-oriented configuration overlay on official [Trellis 0.6.17](https://www.npmjs.com/package/@mindfoldhq/trellis/v/0.6.17) for multi-agent collaboration, task boundaries, specs, hooks, and cross-session handoffs in long-horizon theoretical and computational research.**
 
 [中文完整文档（Detailed Documentation in Chinese）](#一键初始化) · [Provenance & License (AGPL-3.0-only)](NOTICE.md)
@@ -10,14 +8,7 @@
 
 Standard coding-agent orchestrators assume software engineering workflows: fixed module trees, mandatory lint/type-check/PR gates, and single-PR task closure. Scientific research works differently—researchers iterate over months across literature notes, analytic derivations, numerical prototypes, negative results, and changing hypotheses.
 
-`Research-Trellis` adapts Trellis 0.6.17 as an **orchestration scaffold** around a project's own research workspace rather than forcing research into a software template:
-
-| Layer | Repository | Responsibility |
-| --- | --- | --- |
-| Research Organization | [ResearchTree](https://github.com/lyuzhenhong/ResearchTree) | Durable scientific context: hypotheses, derivations, numerical provenance, epistemic status labels, and human decision gates |
-| Task & Agent Governance | **Research-Trellis** (this repo) | Task scope, authorization boundaries, multi-platform hooks/agents, and concise cross-session `handoff.md` |
-| Reusable Capabilities | [Research-Skills](https://github.com/lyuzhenhong/Research-Skills) | Portable skills (`research-idea-check`, `research-topic-survey`, `research-tree-markdown`, scientific writing) |
-| Domain Agent Prototype | [BlackHole-Env-Agent](https://github.com/lyuzhenhong/BlackHole-Env-Agent) | Vertical theoretical-physics workflow & evidence-gated CLI prototype (`emri`, `spike`, `merger`) |
+`Research-Trellis` adapts Trellis 0.6.17 as an **orchestration scaffold** around a project's own research workspace rather than forcing research into a software template.
 
 ### Key Research Adaptations
 
