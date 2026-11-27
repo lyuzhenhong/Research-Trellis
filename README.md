@@ -1,21 +1,70 @@
 # Research-Trellis
 
-**A research-oriented configuration overlay on official [Trellis 0.6.17](https://www.npmjs.com/package/@mindfoldhq/trellis/v/0.6.17) for multi-agent collaboration, task boundaries, specs, hooks, and cross-session handoffs in long-horizon theoretical and computational research.**
+**A lightweight, research-oriented overlay on official [Trellis 0.6.17](https://www.npmjs.com/package/@mindfoldhq/trellis/v/0.6.17) for cross-agent task continuity, subagent role separation, and context governance in long-horizon theoretical and computational research.**
 
 [中文完整文档（Detailed Documentation in Chinese）](#一键初始化) · [Provenance & License (AGPL-3.0-only)](NOTICE.md)
 
-## Overview & Motivation
+## Why Research-Trellis?
 
-Standard coding-agent orchestrators assume software engineering workflows: fixed module trees, mandatory lint/type-check/PR gates, and single-PR task closure. Scientific research works differently—researchers iterate over months across literature notes, analytic derivations, numerical prototypes, negative results, and changing hypotheses.
+Long-horizon theoretical physics and computational research rarely finish inside one session or under one subscription. Researchers routinely work across multiple local coding and research clients—such as **Codex, Claude Code, OpenCode (e.g., DeepSeek / Kimi / GLM), Kiro, Factory Droid, and Pi**—both to pair different models for implementation vs. independent verification and out of practical necessity when quotas or context windows run out.
 
-`Research-Trellis` adapts Trellis 0.6.17 as an **orchestration scaffold** around a project's own research workspace rather than forcing research into a software template.
+In real research workflows, this exposes three recurring failure modes:
 
-### Key Research Adaptations
+1. **Awkward mid-task handoffs when switching clients (e.g., Codex quota exhausted -> OpenCode takes over):** Chat histories and session pointers are isolated per client, and a sudden quota cutoff leaves no chance to ask the outgoing model for a clean summary. Without on-disk checkpointing, the incoming agent in OpenCode or Claude Code starts blind—re-running expensive calculations that already passed, mistaking an unanalyzed simulation output for a verified physical conclusion, or drifting outside the authorized scope.
+2. **Single-model blind spots vs. multi-agent coordination:** Using a single session to derive equations, write simulation scripts, and check its own work invites correlated algebra, unit, and convention errors. Delegating to role-separated subagents (`implement`, `check`, `research`) across distinct models catches errors earlier—provided every subagent receives the exact task boundaries and research records rather than a blank slate or a noisy full-repo dump.
+3. **Software-engineering bloat in stock agent harnesses:** Off-the-shelf orchestrators (including stock Trellis) assume software feature tickets—enforcing `frontend`/`backend` spec layers, mandatory lint/type-check/PR gates, 7-section interface contracts, and automatic task closure at session exit, while their subagent hooks inject software-delivery instructions that conflict with scientific workflows and overshadow personal research skills (such as `research-tree-markdown`).
 
-- **Preserves existing research trees:** Does not require `Phase_*` folders or move derivations/run logs into `.trellis/tasks/`.
-- **Proportionate scientific verification:** Drops default software lint, type-check, and PR-review mandates in favor of task-relevant physics and numerical checks (`specs/research/core/index.md`).
-- **Session handoff ≠ completion:** Pausing, switching models/agents, or ending a session refreshes `handoff.md` while keeping the task `in_progress` until the researcher confirms completion.
-- **Multi-platform research installer (`research-setup`):** Transactional, dry-run-first installer supporting Claude Code, Codex, OpenCode, Factory Droid, Kiro (IDE 1.x / CLI V3), Pi, Cursor, Devin, and Kilo Code, with SHA-256 preflight conflict detection and backup receipts.
+`Research-Trellis` strips away software-only ceremony while preserving Trellis's task lifecycle, curated context manifests, and lifecycle hooks—turning it into a lightweight coordination and relay layer around a project's own research workspace.
+
+## Architecture: Task Governance vs. Durable Research Knowledge
+
+```mermaid
+flowchart TB
+    subgraph Clients["Heterogeneous Agent Clients (Switch Anytime)"]
+        CX[Codex]
+        OC[OpenCode<br/>DeepSeek / Kimi / ...]
+        CC[Claude Code / Kiro / ...]
+    end
+
+    subgraph Governance["Research-Trellis (Process, Scope & Relay Layer)"]
+        PRD["prd.md + implement/check.jsonl<br/>Goal, authorization limits & curated context"]
+        HF["handoff.md (<60 lines)<br/>Current breakpoint, running jobs & next step"]
+        SA["Native Research Subagents & Hooks<br/>trellis-research · trellis-implement · trellis-check"]
+    end
+
+    subgraph Workspace["Project Research Workspace (Durable Knowledge Layer)"]
+        RT["Existing Research Tree / Notes (e.g. research-tree-markdown)<br/>Assumptions, derivations, code, RUN_LOGs & evidence labels"]
+    end
+
+    CX -->|Checkpoint & quota cutoff| HF
+    HF -->|trellis-continue takeover| OC
+    HF -->|trellis-continue takeover| CC
+    OC --> SA
+    SA -->|Curated context from PRD| PRD
+    SA <-->|Read & write verified results first| RT
+```
+
+## Core Features
+
+### 1. Checkpoint-Driven Cross-Client Handoff (`handoff.md` + `trellis-continue`)
+- **Milestone checkpointing before interruptions happen:** After any result-bearing derivation, analysis, or numerical run (and before launching long jobs or pausing), durable scientific results are written to the project's research records first, and `.trellis/tasks/<task>/handoff.md` is overwritten as a concise (<60-line) execution snapshot: task goal and authorization boundary, completed items with links and evidence labels, exact breakpoint (active scripts, PIDs/job IDs, logs), ordered next step, and unverified caveats.
+- **Deterministic cross-client takeover:** Because active-task pointers (`.trellis/.runtime/sessions/`) are session-local, `trellis-continue` lets a new client (e.g., OpenCode taking over an interrupted Codex task) bind the existing task directory, read `handoff.md` first, inspect `git status`/`git log` and newer outputs created after the handoff timestamp (treating unverified post-handoff artifacts as `Inferred`), and resume from the exact breakpoint without redoing verified work.
+- **Pausing or switching agents ≠ task completion:** Ending a session or switching models keeps the task `in_progress`; finishing and archiving happen only after explicit researcher confirmation.
+
+### 2. Role-Separated Native Research Subagents & De-bloated Context Hooks
+- **Three specialized subagent roles** across Claude Code, Codex, OpenCode, and Kiro:
+  - `trellis-research`: Read/search-only agent for project notes, run logs, and external papers; persists cited findings and evidence status to `{TASK_DIR}/research/*.md` without touching project code or notes.
+  - `trellis-implement`: Executes only the approved derivation, simulation, or code step within `prd.md` limits (blocking unauthorized `git commit`/`push`, scope expansion, or unapproved high-cost production runs).
+  - `trellis-check`: Independent verification agent auditing derivations (signs, units, limiting cases), literature provenance, and numerical stability/restart checks against `prd.md` and `.trellis/spec/research/core/index.md`—supporting heterogeneous model assignment (e.g., coding model for `implement`, reasoning model for `check`).
+- **End-to-end hook alignment:** Rewrites `workflow.md`, core Trellis skills, agent definitions, **and** the underlying subagent context-injection hooks (`.claude/hooks/inject-subagent-context.py`, `.codex/hooks/inject-subagent-context.py`, `.opencode/plugins/inject-subagent-context.js`, plus Kiro IDE 1.x / CLI V3 `v1` hooks) so subagents receive curated `implement.jsonl` / `check.jsonl` context without conflicting `Run lint and typecheck` or 7-section PR prompts.
+
+### 3. Clean Boundary Between Trellis and Personal Research Skills
+- **Single source of truth for science:** Scientific assumptions, derivations, simulation contracts, and run logs stay in the project's own directories (without forcing `Phase_*` renaming or rigid mathematical templates).
+- **Explicit `AGENTS.md` dual-block routing:** Appends an independent `RESEARCH-TRELLIS` managed block alongside upstream `TRELLIS` (safe across `trellis update`), explicitly clarifying that `.agents/skills/` hosts both Trellis skills and personal research skills, and routing scientific record maintenance to `research-tree-markdown` while keeping scope, approvals, and handoffs in Trellis.
+
+### 4. One-Command Transactional Multi-Platform Installer (`research-setup`)
+- **Off-project staged assembly (`init`, `add-agents`, `--dry-run`):** Stages Git initialization, personal skill installation (from `$HOME/skills` or `github:OWNER/REPO`, excluding `Archived/*` and protecting full personal `research-tree-markdown` over the bundled fallback), official Trellis 0.6.17 initialization, unused `00-bootstrap-guidelines` cleanup, and `.gitignore` audit before touching the target project.
+- **Independent platform selection & rollback safety:** Independently configures `--trellis-agents` and `--skills-agents` (defaulting to Claude Code, Codex, OpenCode, Factory Droid, Kiro, and Pi; also supporting Cursor, Devin, and Kilo Code), backed by SHA-256 preflight conflict checks and `.research-trellis-backups/` recovery receipts.
 
 ### Quick Start
 
@@ -25,18 +74,16 @@ cd Research-Trellis
 mkdir -p "$HOME/.local/bin"
 ln -s "$(pwd -P)/setup-research.sh" "$HOME/.local/bin/research-setup"
 
-# Preview installation with Research-Skills in any research project directory
-research-setup init /path/to/your-research-project --dry-run \
-  --skills-source github:lyuzhenhong/Research-Skills
+# Preview setup on an existing or new research project directory
+research-setup init /path/to/your-research-project --dry-run
 
-# Apply installation
-research-setup init /path/to/your-research-project \
-  --skills-source github:lyuzhenhong/Research-Skills
+# Apply setup (reads personal skills from $HOME/skills by default, or pass --skills-source github:OWNER/REPO)
+research-setup init /path/to/your-research-project
 ```
 
 ---
 
-在官方 Trellis **0.6.17** 上安装科研工作流。适用于理论推导、文献研究、数值计算和科研程序开发。科研证据、假设与运行记录留在项目自己的研究目录；Trellis 管理任务范围、验收和接力。不规定研究目录必须叫 `Phase_*`，不默认要求 lint、type-check 或 PR 审核，也不把暂停、换 Agent 或结束会话当作完成。
+在官方 Trellis **0.6.17** 上安装面向长程理论与计算科研的跨 Agent 接力、子代理分工与上下文治理工作流。重点解决多工具切换（如 Codex 额度耗尽后切到 OpenCode / Claude Code 继续同一课题）时的断点恢复与上下文丢失问题，同时去除原版面向软件开发的强制 lint、type-check、PR 审核和七章节接口规范：科研推导、文献与运行记录留在项目自己的研究目录（由 `research-tree-markdown` 等个人 Skills 管理），Trellis 负责任务边界、按清单注入 `implement` / `check` / `research` 子代理上下文，并通过精简的 `handoff.md` 与 `trellis-continue` 实现跨会话、跨客户端无损接续——不强加固定 `Phase_*` 目录，也不把暂停、换模型或结束会话当作任务完成。
 
 ## 一键初始化
 
