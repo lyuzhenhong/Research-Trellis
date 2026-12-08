@@ -472,6 +472,11 @@ def initialize_trellis(plan: Plan, stage: Path, cli: list[str], requested: list[
 
 def manifest_selection(entries: list[dict], flags: set[str], core: bool, shared: bool) -> list[dict]:
     roots = {root for flag, root in OVERLAY_ROOTS.items() if flag in flags}
+    # When Antigravity is added to an existing Codex/Pi project, only add its
+    # native roles and hooks; do not re-stage pre-existing shared Trellis Skills.
+    if "antigravity" in flags and not shared:
+        roots.discard(".agents")
+        roots.update((".agents/agents", ".agents/hooks.json", ".agents/hooks"))
     if shared:
         roots.add(".agents")
     if core:

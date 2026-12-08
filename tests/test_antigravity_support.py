@@ -39,8 +39,10 @@ class AntigravitySetupTests(unittest.TestCase):
         self.assertIn(".agents/skills/trellis-continue/SKILL.md", paths)
         self.assertNotIn(".kiro/agents/trellis.json", paths)
         added = setup.manifest_selection(entries, {"antigravity"}, False, False)
-        self.assertIn(".agents/hooks.json",
-                      {x["destination"].as_posix() for x in added})
+        add_paths = {x["destination"].as_posix() for x in added}
+        self.assertIn(".agents/hooks.json", add_paths)
+        self.assertIn(".agents/agents/trellis-research.md", add_paths)
+        self.assertNotIn(".agents/skills/trellis-continue/SKILL.md", add_paths)
 
     def test_subagents_are_native_and_role_separated(self):
         for role in ("implement", "check", "research"):
