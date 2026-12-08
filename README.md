@@ -339,7 +339,9 @@ research-setup add-agents . \
 
 Review the dry-run and any conflict before applying. The installer preserves
 existing tasks, research records, other platform configurations and personal
-Skills. It does not modify existing managed instructions silently. Adding the
+Skills. The manual `install.sh` path requires first registering Antigravity via
+`trellis init --antigravity`; it does not create Antigravity native agents
+or hooks if the platform was not registered. It does not modify existing managed instructions silently. Adding the
 Antigravity platform does **not** enable Trellis Channel.
 
 Antigravity recognizes `AGENTS.md` and `.agents/skills/`. Start by selecting

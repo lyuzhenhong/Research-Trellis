@@ -278,8 +278,11 @@ class TrellisInstallIntegration(unittest.TestCase):
             # for the actual registered platforms.
             selected = [
                 item for item in self.manifest["files"]
-                if not item["destination"].startswith(".kiro/")
-                or (project / ".kiro/agents/trellis.json").is_file()
+                if (not item["destination"].startswith(".kiro/")
+                    or (project / ".kiro/agents/trellis.json").is_file())
+                if (not item["destination"].startswith((".agents/agents/", ".agents/hooks/"))
+                    and item["destination"] != ".agents/hooks.json"
+                    or (project / ".agent/workflows/start.md").is_file())
             ]
             self.assertFalse((project / ".kiro").exists())
 

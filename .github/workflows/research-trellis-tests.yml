@@ -16,5 +16,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.20.0'
+      - name: Install pinned upstream Trellis for integration tests
+        run: npm install --global @mindfoldhq/trellis@0.6.17
       - name: Validate Python and manifest contracts (no live model calls)
         run: python3 -B -m unittest discover -s tests -v

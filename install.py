@@ -348,6 +348,14 @@ def main(argv: list[str] | None = None) -> int:
         if not (target / ".kiro/agents/trellis.json").is_file():
             entries = [entry for entry in entries
                        if ".kiro" not in entry["destination"].parts[:1]]
+        # Antigravity-native agents/hooks are an opt-in overlay. The upstream
+        # .agent/workflows/start.md is created by trellis init --antigravity.
+        # Shared .agents/skills remain usable by other clients regardless.
+        if not (target / ".agent/workflows/start.md").is_file():
+            entries = [entry for entry in entries
+                       if not (entry["destination"].as_posix().startswith(".agents/agents/")
+                               or entry["destination"].as_posix() == ".agents/hooks.json"
+                               or entry["destination"].as_posix().startswith(".agents/hooks/"))]
         replace_paths = validate_copy_paths(args.replace, entries, "--replace")
         skip_paths = validate_copy_paths(args.skip, entries, "--skip")
         if replace_paths & skip_paths:

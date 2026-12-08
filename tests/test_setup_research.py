@@ -331,6 +331,15 @@ plan.apply(stage / ".git")
             paths = {entry["destination"].as_posix() for entry in preflight.call_args.args[2]}
             self.assertNotIn(".kiro/agents/trellis.json", paths)
             self.assertFalse(any(p.startswith(".kiro/") for p in paths))
+            self.assertFalse(any(p.startswith(".agents/agents/") for p in paths))
+            self.assertFalse(any(p.startswith(".agents/hooks") for p in paths))
+            antigravity = self.target / ".agent/workflows/start.md"
+            antigravity.parent.mkdir(parents=True)
+            antigravity.write_text("# Antigravity registration\n")
+            self.assertEqual(install.main(["--dry-run", str(self.target)]), 0)
+            paths = {entry["destination"].as_posix() for entry in preflight.call_args.args[2]}
+            self.assertIn(".agents/agents/trellis-check.md", paths)
+            self.assertIn(".agents/hooks.json", paths)
             agent = self.target / ".kiro/agents/trellis.json"
             agent.parent.mkdir(parents=True)
             agent.write_text("{}")
