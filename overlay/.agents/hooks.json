@@ -1,0 +1,18 @@
+{
+  "research-trellis-context": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 .agents/hooks/research_trellis_context.py session-start",
+        "timeout": 20
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 .agents/hooks/research_trellis_context.py pre-invocation",
+        "timeout": 15
+      }
+    ]
+  }
+}

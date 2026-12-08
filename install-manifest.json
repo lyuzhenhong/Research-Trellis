@@ -865,6 +865,26 @@
     {
       "source": "overlay/.kiro/skills/trellis-start/SKILL.md",
       "destination": ".kiro/skills/trellis-start/SKILL.md"
+    },
+    {
+      "source": "overlay/.agents/agents/trellis-implement.md",
+      "destination": ".agents/agents/trellis-implement.md"
+    },
+    {
+      "source": "overlay/.agents/agents/trellis-check.md",
+      "destination": ".agents/agents/trellis-check.md"
+    },
+    {
+      "source": "overlay/.agents/agents/trellis-research.md",
+      "destination": ".agents/agents/trellis-research.md"
+    },
+    {
+      "source": "overlay/.agents/hooks.json",
+      "destination": ".agents/hooks.json"
+    },
+    {
+      "source": "overlay/.agents/hooks/research_trellis_context.py",
+      "destination": ".agents/hooks/research_trellis_context.py"
     }
   ]
 }

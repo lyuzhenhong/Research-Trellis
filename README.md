@@ -180,6 +180,7 @@ research-setup init . --dry-run \
 | Factory Droid | `droid` / `--droid` | `droid` |
 | Kilo Code | `kilo` / `--kilo` | `kilo` |
 | Kiro | `kiro` / `--kiro` | `kiro-cli` |
+| Google Antigravity App / CLI / IDE | `antigravity` / `--antigravity` | `antigravity` |
 | Pi | `pi` / `--pi` | `pi` |
 
 ```bash
@@ -304,3 +305,60 @@ RESEARCH_SETUP_LIVE=1 python3 -B -m unittest discover -s tests -v
 Kiro 官方启动命令是 `kiro-cli`（不是 `kiro-code`）。在 Kiro IDE 打开已信任的项目，或从项目根目录运行 `kiro-cli --v3`；在 CLI 使用 `/config skills`、`/config hooks` 查看是否读到项目级 Skills 和两个科研 Hooks，在 IDE 的 Agent Steering & Skills、Agent Hooks 面板核对。主 Agent 可选择 `trellis`；也可直接使用默认 Agent（项目 `AGENTS.md` 和 standalone Hooks 会提供核心工作流）。尝试 `/trellis-start`，或要求读取 `.trellis/workflow.md` 和当前 `handoff.md`。这不等于已经真实测试子 Agent 的派发与接力；首次使用请单独做客户端冒烟测试。
 
 `.kiro/hooks/research-trellis.json` 使用 Kiro IDE 1.x / CLI V3 的 `version: v1`、`SessionStart` 与 `UserPromptSubmit` 事件。IDE 1.4.86 用工作区设置覆盖旧 `.kiro.hook` 文件内的 `enabled` 字段，因此 `trellis-workflow-state.kiro.hook` 采用手动触发的空操作。科研 Agent 通过独立 Hook 文件加载上下文。已有修改过的同名文件会触发指纹冲突，先用 `--dry-run` 检查。
+
+
+### Google Antigravity (App / CLI / IDE, optional)
+
+Research-Trellis supports **Antigravity 2.0** as an opt-in platform while retaining
+the pinned official Trellis **0.6.17**. Upstream `trellis init --antigravity`
+registers legacy `.agent/workflows/` and `.agent/skills/`. The research Overlay
+adds modern project-level `.agents/agents/trellis-{research,implement,check}.md`,
+`.agents/hooks.json` and `.agents/hooks/research_trellis_context.py`.
+The standard `.agents/skills/` directory holds Trellis and personal research
+Skills; no duplicate `.agent/skills/` copies of personal Skills are needed.
+
+For a fresh project (replace `.` with the project path):
+
+```bash
+research-setup init . --dry-run \
+  --trellis-agents codex,opencode,antigravity \
+  --skills-agents codex,opencode,antigravity
+research-setup init . \
+  --trellis-agents codex,opencode,antigravity \
+  --skills-agents codex,opencode,antigravity
+```
+
+For an **already initialized** Research-Trellis project:
+
+```bash
+research-setup add-agents . --dry-run \
+  --trellis-agents antigravity --skills-agents antigravity
+research-setup add-agents . \
+  --trellis-agents antigravity --skills-agents antigravity
+```
+
+Review the dry-run and any conflict before applying. The installer preserves
+existing tasks, research records, other platform configurations and personal
+Skills. It does not modify existing managed instructions silently. Adding the
+Antigravity platform does **not** enable Trellis Channel.
+
+Antigravity recognizes `AGENTS.md` and `.agents/skills/`. Start by selecting
+the project and invoking `/trellis-start`, or ask the agent to read
+`.trellis/workflow.md`. For a takeover use `/trellis-continue` and the
+existing task `handoff.md`. In Antigravity CLI inspect `/skills`, `/agents`,
+and `/hooks`; in Antigravity IDE use the Customizations panel.
+The three custom agents live under `.agents/agents/`; when delegating, start
+the prompt with `Active task: .trellis/tasks/<task>` because Antigravity does
+not provide the Trellis child-context-injection hook. If native subagent
+dispatch is unavailable, use the same role Skills sequentially in the main
+session. Hooks inject small session and changed-phase summaries and do not
+create, execute or complete research tasks.
+
+**Verification boundary:** File/template and hook-contract tests do not
+constitute end-to-end verification in an installed Antigravity client. Confirm
+discovery, dispatch, hooks and cross-client handoff on your own Antigravity
+version before relying on it for production research. Antigravity 1.x / legacy
+surfaces may differ. See the official
+[Antigravity Skills](https://antigravity.google/docs/skills/),
+[Custom subagents](https://antigravity.google/docs/subagents/),
+and [Hooks](https://antigravity.google/docs/hooks/) documentation.

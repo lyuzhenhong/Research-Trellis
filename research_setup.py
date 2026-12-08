@@ -78,6 +78,9 @@ TRELLIS = {
     "droid": Platform("droid", (".factory",), ".factory/settings.json"),
     "kilo": Platform("kilo", (".kilocode",), ".kilocode/workflows/start.md"),
     "kiro": Platform("kiro", (".kiro",), ".kiro/agents/trellis.json"),
+    # Trellis 0.6.17 registers .agent/workflows; the research overlay adds
+    # modern Antigravity .agents/agents and .agents/hooks without replacing upstream.
+    "antigravity": Platform("antigravity", (".agent", ".agents"), ".agent/workflows/start.md"),
     "pi": Platform("pi", (".pi", ".agents/skills"), ".pi/extensions/trellis/index.ts"),
 }
 # Skills 1.8.1 project paths, including universal agents that share .agents/skills.
@@ -90,10 +93,11 @@ SKILLS = {
     "droid": CANONICAL_SKILLS,
     "kilo": CANONICAL_SKILLS,
     "kiro-cli": Path(".kiro/skills"),
+    "antigravity": CANONICAL_SKILLS,
     "pi": CANONICAL_SKILLS,
 }
-OVERLAY_ROOTS = {"codex": ".codex", "claude": ".claude", "opencode": ".opencode", "kiro": ".kiro"}
-SHARED_TRELLIS = {"codex", "pi"}
+OVERLAY_ROOTS = {"codex": ".codex", "claude": ".claude", "opencode": ".opencode", "kiro": ".kiro", "antigravity": ".agents"}
+SHARED_TRELLIS = {"codex", "pi", "antigravity"}
 GITHUB = re.compile(r"(?:github:|https://github\.com/)([\w.-]+/[\w.-]+?)(?:\.git)?(?:#([^\s]+))?", re.ASCII)
 NAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*")
 RELEASE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?")
