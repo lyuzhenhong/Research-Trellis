@@ -98,12 +98,14 @@ def handle(payload: dict, event: str) -> dict:
     identity = identity if isinstance(identity, str) and re.fullmatch(r"[A-Za-z0-9_-]{8,120}", identity) else ""
     cache = session_file(root, identity)
     phase = query(root, identity, phase=True)
+    overview = query(root, identity, phase=False)
+    # Track the live task identity/status as well as the Phase Index. A handoff
+    # to a different client can change the active task without changing workflow.md.
+    snapshot = (overview or "") + "\n" + (phase or "")
     if event == "session-start":
-        overview = query(root, identity, phase=False)
         if not overview and not phase:
             return {}
-        if phase:
-            store_digest(cache, get_digest(phase))
+        store_digest(cache, get_digest(snapshot))
         text = ("Research-Trellis session (Antigravity). Read AGENTS.md and "
                 ".trellis/spec/research/core/index.md. Research records belong to "
                 "the existing research tree. If resuming, read handoff.md first. "
@@ -114,13 +116,15 @@ def handle(payload: dict, event: str) -> dict:
         if phase:
             text += "\n" + phase
         return injected(text[:MAX_CHARS * 2])
-    if event == "pre-invocation" and phase:
-        digest = get_digest(phase)
+    if event == "pre-invocation" and (overview or phase):
+        digest = get_digest(snapshot)
         if last_digest(cache) == digest:
             return {}
         store_digest(cache, digest)
-        return injected("Research-Trellis phase update (do not duplicate tasks or skip review):\n"
-                        + phase)
+        text = ("Research-Trellis task/phase update (verify handoff before resuming; "
+                "do not duplicate tasks or skip review):\n"
+                + (overview or "") + "\n" + (phase or ""))
+        return injected(text[:MAX_CHARS * 2])
     return {}
 
 

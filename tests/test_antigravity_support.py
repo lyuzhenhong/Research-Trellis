@@ -74,7 +74,8 @@ class AntigravitySetupTests(unittest.TestCase):
                 "    print('## Phase Index')\n"
                 "    print(Path('.trellis/workflow.md').read_text())\n"
                 "else:\n"
-                "    print('Current task: none')\n", encoding="utf-8")
+                "    p = Path('.trellis/current-task-for-test.txt')\n"
+                "    print(p.read_text() if p.exists() else 'Current task: none')\n", encoding="utf-8")
             event = {"cwd": str(root), "workspacePaths": [str(root)],
                      "conversationId": "test-conversation-2026"}
             def fire(which):
@@ -91,6 +92,11 @@ class AntigravitySetupTests(unittest.TestCase):
             workflow.write_text("Changed phase\n", encoding="utf-8")
             changed = fire("pre-invocation")
             self.assertIn("Changed phase", json.dumps(changed))
+            self.assertEqual(fire("pre-invocation"), {})
+            (root / ".trellis/current-task-for-test.txt").write_text(
+                "Current task: changed after handoff", encoding="utf-8")
+            task_changed = fire("pre-invocation")
+            self.assertIn("changed after handoff", json.dumps(task_changed))
             self.assertEqual(fire("pre-invocation"), {})
             event["conversationId"] = "../bad"
             self.assertIn("Changed phase", json.dumps(fire("session-start")))
