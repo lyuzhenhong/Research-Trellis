@@ -109,6 +109,69 @@ class AntigravitySetupTests(unittest.TestCase):
                 text=True, capture_output=True, check=True)
             self.assertEqual(json.loads(result.stdout), {})
 
+class AntigravityLiveInstallTests(unittest.TestCase):
+    """Real pinned Trellis CLI tests; run only when explicitly enabled."""
+
+    @unittest.skipUnless(__import__("os").environ.get("RESEARCH_SETUP_LIVE") == "1",
+                         "set RESEARCH_SETUP_LIVE=1 to test actual Trellis CLI installs")
+    def test_fresh_antigravity_init_and_repeat(self):
+        with tempfile.TemporaryDirectory(prefix="antigravity-live-") as tmp:
+            project = Path(tmp) / "project"
+            project.mkdir()
+            (project / "research-note.md").write_text("Keep research evidence\n")
+            cmd = [sys.executable, "-B", str(ROOT / "research_setup.py"),
+                   "init", str(project), "--developer", "Researcher",
+                   "--trellis-agents", "antigravity", "--skills-agents", "none"]
+            before = (project / "research-note.md").read_bytes()
+            preview = subprocess.run(cmd + ["--dry-run"], text=True, capture_output=True, timeout=150)
+            self.assertEqual(preview.returncode, 0, preview.stdout + preview.stderr)
+            self.assertFalse((project / ".trellis").exists())
+            result = subprocess.run(cmd, text=True, capture_output=True, timeout=150)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual((project / "research-note.md").read_bytes(), before)
+            self.assertTrue((project / ".agent/workflows/start.md").is_file())
+            self.assertTrue((project / ".agents/hooks.json").is_file())
+            for role in ("research", "implement", "check"):
+                self.assertTrue((project / f".agents/agents/trellis-{role}.md").is_file())
+            self.assertTrue((project / ".trellis/tasks").is_dir())
+            self.assertTrue((project / ".trellis/workflow.md").is_file())
+            repeat = subprocess.run(cmd, text=True, capture_output=True, timeout=150)
+            self.assertEqual(repeat.returncode, 0, repeat.stdout + repeat.stderr)
+            self.assertIn("Already up to date", repeat.stdout)
+
+    @unittest.skipUnless(__import__("os").environ.get("RESEARCH_SETUP_LIVE") == "1",
+                         "set RESEARCH_SETUP_LIVE=1 to test actual Trellis CLI installs")
+    def test_add_antigravity_to_existing_codex_preserves_task_and_skills(self):
+        with tempfile.TemporaryDirectory(prefix="antigravity-add-") as tmp:
+            project = Path(tmp) / "project"
+            project.mkdir()
+            base = [sys.executable, "-B", str(ROOT / "research_setup.py")]
+            init = base + ["init", str(project), "--developer", "Researcher",
+                           "--trellis-agents", "codex", "--skills-agents", "none"]
+            result = subprocess.run(init, text=True, capture_output=True, timeout=150)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            task = project / ".trellis/tasks/test-task"
+            task.mkdir(parents=True)
+            (task / "handoff.md").write_text("Validated result and next step\n")
+            before_handoff = (task / "handoff.md").read_bytes()
+            shared = project / ".agents/skills/trellis-continue/SKILL.md"
+            before_skill = shared.read_bytes()
+            add = base + ["add-agents", str(project), "--developer", "Researcher",
+                          "--trellis-agents", "antigravity", "--skills-agents", "none"]
+            preview = subprocess.run(add + ["--dry-run"], text=True, capture_output=True, timeout=150)
+            self.assertEqual(preview.returncode, 0, preview.stdout + preview.stderr)
+            self.assertFalse((project / ".agent").exists())
+            result = subprocess.run(add, text=True, capture_output=True, timeout=150)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual((task / "handoff.md").read_bytes(), before_handoff)
+            self.assertEqual(shared.read_bytes(), before_skill)
+            self.assertTrue((project / ".agents/hooks.json").is_file())
+            self.assertTrue((project / ".agents/agents/trellis-check.md").is_file())
+            self.assertTrue((project / ".agent/workflows/start.md").is_file())
+            self.assertTrue((project / ".codex/agents/trellis-check.toml").is_file())
+            repeat = subprocess.run(add, text=True, capture_output=True, timeout=150)
+            self.assertEqual(repeat.returncode, 0, repeat.stdout + repeat.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
