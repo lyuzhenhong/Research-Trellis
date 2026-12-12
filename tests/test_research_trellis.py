@@ -273,16 +273,11 @@ class TrellisInstallIntegration(unittest.TestCase):
             (project / ".trellis/workspace/User/index.md").parent.mkdir(parents=True)
             (project / ".trellis/workspace/User/index.md").write_text("identity\n")
             before_install = tree_hashes(project)
-            # install.sh deliberately skips Kiro payload when this project was
-            # initialized without --kiro. Only validate destinations selected
-            # for the actual registered platforms.
+            # Only the three platforms in make_project are registered.
             selected = [
                 item for item in self.manifest["files"]
-                if (not item["destination"].startswith(".kiro/")
-                    or (project / ".kiro/agents/trellis.json").is_file())
-                if (not item["destination"].startswith((".agents/agents/", ".agents/hooks/"))
-                    and item["destination"] != ".agents/hooks.json"
-                    or (project / ".agent/workflows/start.md").is_file())
+                if not item["destination"].startswith((".kiro/", ".omp/", ".agent/", ".agents/agents/", ".agents/hooks/"))
+                and item["destination"] != ".agents/hooks.json"
             ]
             self.assertFalse((project / ".kiro").exists())
 
@@ -299,6 +294,9 @@ class TrellisInstallIntegration(unittest.TestCase):
             result = self.install(project)
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertFalse((project / ".kiro").exists())
+            self.assertFalse((project / ".omp").exists())
+            self.assertFalse((project / ".agent").exists())
+            self.assertFalse((project / ".agents/hooks.json").exists())
             for item in selected:
                 destination = project / item["destination"]
                 source = ROOT / item["source"]

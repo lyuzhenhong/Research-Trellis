@@ -25,3 +25,5 @@ jobs:
         run: python3 -B -m unittest discover -s tests -v
       - name: Live Trellis Antigravity init and add-agent smoke tests (no Skills download)
         run: RESEARCH_SETUP_LIVE=1 python3 -B -m unittest discover -s tests -p 'test_antigravity_support.py' -v
+      - name: OMP registration, shared Skills and conflict handling
+        run: RESEARCH_SETUP_LIVE=1 python3 -B -m unittest discover -s tests -p 'test_setup_research.py' -k test_omp -v

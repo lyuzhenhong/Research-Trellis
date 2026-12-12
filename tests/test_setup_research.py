@@ -454,7 +454,7 @@ class SetupCLIIntegration(unittest.TestCase):
         self.assertEqual(self.active_platforms(), {"codex", "claude-code", "opencode", "droid", "kiro", "pi"})
         self.assertIn("Skills 1.8.1: 2 selected | copy | codex, claude-code, opencode, droid, kiro-cli, pi",
                       result.stdout)
-        for root in (".cursor", ".devin", ".kilocode"):
+        for root in (".cursor", ".devin", ".kilocode", ".omp", ".agent", ".agents/hooks.json", ".agents/agents"):
             self.assertFalse((self.target / root).exists(), root)
         self.assertFalse((self.target / setup.BOOTSTRAP).exists())
         self.assertTrue((self.target / ".kiro/hooks/research-trellis.json").is_file())
@@ -492,6 +492,47 @@ class SetupCLIIntegration(unittest.TestCase):
         self.assertIn("Already up to date", repeated.stdout)
         self.assertIn("WARNING: Git does not ignore '.env'", repeated.stdout)
         self.assertEqual(snapshot(self.target), installed)
+
+    def test_omp_native_install_and_optional_shared_skills(self):
+        args = ("--trellis-agents", "omp", "--skills-agents", "omp")
+        before = snapshot(self.target)
+        self.invoke("init", "--dry-run", *args)
+        self.assertEqual(snapshot(self.target), before)
+        self.invoke("init", *args)
+        self.assertEqual(self.active_platforms(), {"omp"})
+        self.assertFalse((self.target / ".pi").exists())
+        self.assertFalse((self.target / ".agents/hooks.json").exists())
+        for skill in ("local-analysis", "research-tree-markdown"):
+            self.assertEqual(snapshot(self.target / ".agents/skills" / skill), snapshot(self.skills / skill))
+        self.assertTrue((self.target / ".omp/extensions/trellis/index.ts").is_file())
+        for role in ("research", "implement", "check"):
+            rel = Path(f".omp/agents/trellis-{role}.md")
+            self.assertEqual((self.target / rel).read_bytes(), (ROOT / "overlay" / rel).read_bytes())
+        self.assertIn("Already up to date", self.invoke("init", *args).stdout)
+
+    def test_omp_conflict_and_add_preserve_existing_project(self):
+        self.invoke("init", "--trellis-agents", "pi", "--skills-agents", "none")
+        self.assertFalse((self.target / ".agents/hooks.json").exists())
+        self.assertFalse((self.target / ".agents/agents").exists())
+        note = self.target / ".trellis/tasks/current/handoff.md"
+        note.parent.mkdir(parents=True)
+        note.write_text("Keep this checkpoint\n")
+        role = self.target / ".omp/agents/trellis-check.md"
+        role.parent.mkdir(parents=True)
+        role.write_text("Local review policy\n")
+        before = snapshot(self.target)
+        args = ("add-agents", "--trellis-agents", "omp", "--skills-agents", "omp", "--skills-mode", "symlink")
+        result = self.invoke(*args, ok=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("trellis-check.md", result.stdout)
+        self.assertEqual(snapshot(self.target), before)
+        role.unlink()
+        self.invoke(*args)
+        self.assertEqual(self.active_platforms(), {"pi", "omp"})
+        self.assertEqual(note.read_text(), "Keep this checkpoint\n")
+        self.assertEqual(snapshot(self.target / ".agents/skills/local-analysis"),
+                         snapshot(self.skills / "local-analysis"))
+        self.assertIn("Already up to date", self.invoke(*args).stdout)
 
     def test_add_only_missing_platforms_preserves_modified_workflow_and_shares_skills(self):
         self.invoke("init", "--trellis-agents", "codex", "--skills-agents", "codex", "--skills-mode", "symlink")

@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Antigravity 2.0 hook: inject small, session-scoped Research-Trellis context.
-
-Antigravity sends camelCase JSON on stdin and expects a JSON object on stdout.
-No task transitions, model calls, or scientific file edits occur here.
-"""
+"""Antigravity session/phase reminders for this installed project only."""
 
 from __future__ import annotations
 
@@ -12,131 +8,84 @@ import json
 import os
 from pathlib import Path
 import re
-import subprocess
 import sys
-
-CONTEXT = Path(".trellis/scripts/get_context.py")
-WORKFLOW = Path(".trellis/workflow.md")
-MAX_CHARS = 4800
+import tempfile
 
 
-def project_root(payload: dict) -> Path | None:
-    candidates = []
-    if isinstance(payload.get("cwd"), str) and payload["cwd"]:
-        candidates.append(payload["cwd"])
-    paths = payload.get("workspacePaths")
-    if isinstance(paths, list):
-        candidates.extend(p for p in paths if isinstance(p, str) and p)
-    for candidate in candidates:
-        start = Path(candidate).expanduser().resolve()
-        for directory in (start, *start.parents):
-            if (directory / WORKFLOW).is_file() and (directory / CONTEXT).is_file():
-                return directory
-    return None
-
-
-def query(root: Path, context_id: str, phase: bool) -> str | None:
-    env = os.environ.copy()
-    if context_id:
-        env["TRELLIS_CONTEXT_ID"] = "antigravity-" + context_id
-    cmd = [sys.executable, "-B", str(CONTEXT)]
-    if phase:
-        cmd += ["--mode", "phase"]
+def task_state(trellis: Path, key: str) -> tuple[str, str]:
+    """Read only this conversation's Trellis 0.6.17 session and task status."""
+    session = trellis / ".runtime/sessions" / f"{key}.json"
+    if not session.exists():
+        return "none", "no_task"
     try:
-        done = subprocess.run(cmd, cwd=root, env=env, text=True, capture_output=True,
-                              timeout=8, check=False)
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-    if done.returncode != 0 or not done.stdout.strip():
-        return None
-    return done.stdout.strip()[:MAX_CHARS]
-
-
-def session_file(root: Path, context_id: str) -> Path | None:
-    # Conversation identifiers are untrusted metadata; never use arbitrary paths.
-    if not re.fullmatch(r"[A-Za-z0-9_-]{8,120}", context_id):
-        return None
-    return root / ".trellis/.runtime/antigravity-hook-state" / (context_id + ".json")
-
-
-def get_digest(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
-def store_digest(path: Path | None, digest: str) -> None:
-    if path is None:
-        return
-    try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        temp = path.with_name("." + path.name + "." + str(os.getpid()) + ".tmp")
-        temp.write_text(json.dumps({"phase_digest": digest}) + "\n", encoding="utf-8")
-        os.replace(temp, path)
-    except OSError:
-        # A cache write failure must not block a research conversation.
-        return
-
-
-def last_digest(path: Path | None) -> str | None:
-    if path is None:
-        return None
-    try:
-        value = json.loads(path.read_text(encoding="utf-8"))
-        return value.get("phase_digest") if isinstance(value, dict) else None
+        data = json.loads(session.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            ref = data.get("current_task")
+            if not ref:
+                return "none", "no_task"
+            if isinstance(ref, str) and re.fullmatch(r"\.trellis/tasks/[\w-][\w.-]*", ref):
+                task = trellis.parent / ref / "task.json"
+                if task.resolve().is_relative_to(trellis.resolve()):
+                    meta = json.loads(task.read_text(encoding="utf-8"))
+                    if isinstance(meta, dict) and meta.get("status") in ("planning", "in_progress", "completed"):
+                        return ref, meta["status"]
     except (OSError, ValueError):
-        return None
-
-
-def injected(text: str) -> dict:
-    return {"injectSteps": [{"systemMessage": {"systemMessage": text}}]}
+        pass
+    return "unreadable", "task_error"
 
 
 def handle(payload: dict, event: str) -> dict:
-    root = project_root(payload)
-    if root is None:
+    # Never look for (or execute) another project's scripts via a payload path.
+    root = Path(__file__).resolve().parents[2]
+    paths = payload.get("workspacePaths") or [payload.get("cwd")]
+    identity = payload.get("conversationId")
+    if (event not in ("session-start", "pre-invocation")
+            or not isinstance(identity, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,120}", identity)
+            or not isinstance(paths, list) or not any(
+                isinstance(p, str) and Path(p).is_absolute() and Path(p).resolve().is_relative_to(root)
+                for p in paths)):
         return {}
-    identity = payload.get("conversationId", "")
-    identity = identity if isinstance(identity, str) and re.fullmatch(r"[A-Za-z0-9_-]{8,120}", identity) else ""
-    cache = session_file(root, identity)
-    phase = query(root, identity, phase=True)
-    overview = query(root, identity, phase=False)
-    # Track the live task identity/status as well as the Phase Index. A handoff
-    # to a different client can change the active task without changing workflow.md.
-    snapshot = (overview or "") + "\n" + (phase or "")
-    if event == "session-start":
-        if not overview and not phase:
-            return {}
-        store_digest(cache, get_digest(snapshot))
-        text = ("Research-Trellis session (Antigravity). Read AGENTS.md and "
-                ".trellis/spec/research/core/index.md. Research records belong to "
-                "the existing research tree. If resuming, read handoff.md first. "
-                "Do not create tasks, change physical assumptions, start expensive "
-                "runs or archive without authorization. End of session != task completion.\n")
-        if overview:
-            text += "\n" + overview
-        if phase:
-            text += "\n" + phase
-        return injected(text[:MAX_CHARS * 2])
-    if event == "pre-invocation" and (overview or phase):
-        digest = get_digest(snapshot)
-        if last_digest(cache) == digest:
-            return {}
-        store_digest(cache, digest)
-        text = ("Research-Trellis task/phase update (verify handoff before resuming; "
-                "do not duplicate tasks or skip review):\n"
-                + (overview or "") + "\n" + (phase or ""))
-        return injected(text[:MAX_CHARS * 2])
-    return {}
+    trellis = root / ".trellis"
+    workflow = (trellis / "workflow.md").read_text(encoding="utf-8")
+    key = "antigravity-" + identity
+    task, status = task_state(trellis, key)
+    block = re.search(rf"(?ms)^\[workflow-state:{status}\]\s*\n(.*?)^\[/workflow-state:{status}\]", workflow)
+    guidance = block[1].strip() if block else "Read .trellis/workflow.md for the current step."
+    # A hook subprocess cannot export variables into later run_command calls.
+    text = (f"Research-Trellis session (Antigravity): {task} [{status}].\n"
+            f"Prefix each Trellis shell command with TRELLIS_CONTEXT_ID={key} and use "
+            "--platform antigravity for phase steps. Read handoff.md first on takeover. "
+            "Dispatched workers follow the parent's Active task and role, not main-session routing.\n"
+            + guidance[:4800])
+
+    # PreInvocation fires before every model call. Git changes and other
+    # sessions must not re-inject the project's history into this conversation.
+    cache = trellis / ".runtime/antigravity-hook-state" / f"{identity}.sha256"
+    digest = hashlib.sha256(text.encode()).hexdigest()
+    if cache.resolve() == cache:
+        try:
+            if event == "pre-invocation" and cache.is_file() and cache.read_text(encoding="ascii") == digest:
+                return {}
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=cache.parent, delete=False) as tmp:
+                tmp.write(digest.encode("ascii"))
+            os.replace(tmp.name, cache)
+        except (OSError, ValueError):
+            if event == "pre-invocation":
+                return {}
+    elif event == "pre-invocation":
+        return {}
+    return {"injectSteps": [{"systemMessage": {"systemMessage": text}}]}
 
 
 def main() -> int:
     try:
         payload = json.load(sys.stdin)
-        if not isinstance(payload, dict):
-            payload = {}
+        event = sys.argv[1] if len(sys.argv) > 1 else ""
+        response = handle(payload, event) if isinstance(payload, dict) else {}
     except (OSError, ValueError):
-        payload = {}
-    event = sys.argv[1] if len(sys.argv) > 1 else ""
-    print(json.dumps(handle(payload, event), ensure_ascii=False))
+        response = {}
+    print(json.dumps(response, ensure_ascii=False))
     return 0
 
 

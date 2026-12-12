@@ -78,9 +78,10 @@ TRELLIS = {
     "droid": Platform("droid", (".factory",), ".factory/settings.json"),
     "kilo": Platform("kilo", (".kilocode",), ".kilocode/workflows/start.md"),
     "kiro": Platform("kiro", (".kiro",), ".kiro/agents/trellis.json"),
-    # Trellis 0.6.17 registers .agent/workflows; the research overlay adds
-    # modern Antigravity .agents/agents and .agents/hooks without replacing upstream.
-    "antigravity": Platform("antigravity", (".agent", ".agents"), ".agent/workflows/start.md"),
+    # The legacy and current Antigravity discovery paths must agree.
+    "antigravity": Platform("antigravity", (*overlay.ANTIGRAVITY_ROOTS, ".agents/skills"),
+                            ".agent/workflows/start.md"),
+    "omp": Platform("omp", (".omp", ".agents/skills/research-tree-markdown"), ".omp/extensions/trellis/index.ts"),
     "pi": Platform("pi", (".pi", ".agents/skills"), ".pi/extensions/trellis/index.ts"),
 }
 # Skills 1.8.1 project paths, including universal agents that share .agents/skills.
@@ -94,9 +95,14 @@ SKILLS = {
     "kilo": CANONICAL_SKILLS,
     "kiro-cli": Path(".kiro/skills"),
     "antigravity": CANONICAL_SKILLS,
+    "omp": CANONICAL_SKILLS,
     "pi": CANONICAL_SKILLS,
 }
-OVERLAY_ROOTS = {"codex": ".codex", "claude": ".claude", "opencode": ".opencode", "kiro": ".kiro", "antigravity": ".agents"}
+OVERLAY_ROOTS = {
+    "codex": (".codex",), "claude": (".claude",), "opencode": (".opencode",), "kiro": (".kiro",),
+    "antigravity": overlay.ANTIGRAVITY_ROOTS,
+    "omp": (".omp", FALLBACK_SKILL),
+}
 SHARED_TRELLIS = {"codex", "pi", "antigravity"}
 GITHUB = re.compile(r"(?:github:|https://github\.com/)([\w.-]+/[\w.-]+?)(?:\.git)?(?:#([^\s]+))?", re.ASCII)
 NAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*")
@@ -465,20 +471,20 @@ def initialize_trellis(plan: Plan, stage: Path, cli: list[str], requested: list[
             raise InstallError(f"Trellis 0.6.17 cannot safely add these platforms: it wrote {rel}")
         if not existing and not platform_path and not beneath(rel, (TREL, "AGENTS.md", ".gitattributes")):
             raise InstallError(f"Unexpected Trellis output: {rel}")
+        # Antigravity installs shared research Skills outside upstream's hash
+        # registry. Adding Codex/Pi later must not publish stock copies over them.
+        if "antigravity" in active and CANONICAL_SKILLS in rel.parents:
+            if path.is_file() and regular(plan, rel):
+                continue
         if rel not in seed:
             (dirs if path.is_dir() else files).append(rel)
     return active, add, files, dirs, bootstrap
 
 
 def manifest_selection(entries: list[dict], flags: set[str], core: bool, shared: bool) -> list[dict]:
-    roots = {root for flag, root in OVERLAY_ROOTS.items() if flag in flags}
-    # When Antigravity is added to an existing Codex/Pi project, only add its
-    # native roles and hooks; do not re-stage pre-existing shared Trellis Skills.
-    if "antigravity" in flags and not shared:
-        roots.discard(".agents")
-        roots.update((".agents/agents", ".agents/hooks.json", ".agents/hooks"))
+    roots = {root for flag in flags for root in OVERLAY_ROOTS.get(flag, ())}
     if shared:
-        roots.add(".agents")
+        roots.add(CANONICAL_SKILLS)
     if core:
         roots.update(("AGENTS.md", ".trellis/workflow.md", ".trellis/agents", ".trellis/spec/research"))
     return [entry for entry in entries if beneath(entry["destination"], roots)]
@@ -661,7 +667,9 @@ def stage_skills(plan: Plan, work: Path, settings: dict) -> tuple[int, list[Path
     cli = ["npx", "--yes", "--engine-strict", f"skills@{settings['skills_version']}"]
     verify_version(cli, settings["skills_version"], stage)
     mode = settings["skills_mode"]
-    run(cli + ["add", str(root), "--agent", *agents, "--skill", *skills, "--yes",
+    # Skills 1.8.1 has no OMP id. Its universal target is also read by OMP.
+    cli_agents = dict.fromkeys("universal" if agent == "omp" else agent for agent in agents)
+    run(cli + ["add", str(root), "--agent", *cli_agents, "--skill", *skills, "--yes",
                *(["--copy"] if mode == "copy" else [])], stage)
     generated = lock_skills(json_object(stage / SKILLS_LOCK), stage / SKILLS_LOCK)
     if set(generated) != set(skills):
@@ -864,11 +872,7 @@ def report(args: argparse.Namespace, plan: Plan, settings: dict, entries: list[d
     for flag, platform in TRELLIS.items():
         if platform.id not in active and flag not in added:
             continue
-        root = OVERLAY_ROOTS.get(flag)
-        roots = [root] if root else []
-        if flag in SHARED_TRELLIS:
-            roots.append(".agents")
-        selected = [entry for entry in entries if beneath(entry["destination"], roots)]
+        selected = manifest_selection(entries, {flag}, core=False, shared=flag in SHARED_TRELLIS)
         if selected:
             matched = sum(entry["destination"] in handled for entry in selected)
             scope = "shared Overlay" if flag == "pi" else "Overlay"

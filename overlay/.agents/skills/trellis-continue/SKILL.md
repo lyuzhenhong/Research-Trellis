@@ -11,13 +11,15 @@ Resume work on a task — pick up at the recorded breakpoint and the right phase
 
 ## Step 1: Load Current Context
 
+Use the current client's platform ID (`codex`, `pi`, `omp` or `antigravity`) for `<client>` below. If the session hook supplies a `TRELLIS_CONTEXT_ID` prefix, use it on each Trellis command.
+
 ```bash
 python3 ./.trellis/scripts/get_context.py
 ```
 
 Confirms: current task, git state, recent commits, active tasks.
 
-If there is no current task but the user named one (or exactly one active task obviously matches the request), bind it to this session:
+If the requested task is `in_progress` but not bound to this session, bind it below. For a `planning` task, stay in Phase 1; do not run `start` before approval.
 
 ```bash
 python3 ./.trellis/scripts/task.py start <task>
@@ -30,7 +32,7 @@ For an `in_progress` task this only sets the session pointer. Never create a new
 If `<task>/handoff.md` exists, read it first, then the files it lists. Then check what changed since its timestamp:
 
 - `git status` and `git log` since the handoff time
-- running processes or jobs it names, and their logs
+- running processes or jobs it names, and their logs; for a pending Orca worker, reconcile the recorded IDs and outputs per “Optional Orca dispatch” in `.trellis/workflow.md` before resuming
 - newest output directories of the work package
 
 Anything done after the handoff is recorded as Inferred until verified. Report to the user: done / unverified / next step.
@@ -47,8 +49,8 @@ Route by `status` + artifacts + `handoff.md`. This replaces the user needing to 
 
 - `status=planning` + no `prd.md` → **1.1** (load `trellis-brainstorm`)
 - `status=planning` + `prd.md` only → PRD-only is the default; a complex task (new/changed simulation code, long production runs, staged gates) returns to **1.1** for `design.md` + `implement.md`
-- `status=planning` + complex artifacts complete + sub-agent jsonl not curated → **1.3**
-- `status=planning` + required artifacts complete + jsonl curated or inline mode → **1.4** (ask for start review; run `task.py start` only after the user confirms)
+- `status=planning` + artifacts complete but required context manifests missing or empty → **1.3** (including Antigravity and Orca dispatch)
+- `status=planning` + required artifacts and context complete → **1.4** (ask for start review; run `task.py start` only after the user confirms)
 - `status=in_progress` + `handoff.md` names a next step → continue that step in **2.1** (load `trellis-before-dev` first)
 - `status=in_progress` + no handoff and nothing executed yet → **2.1**
 - `status=in_progress` + a result was produced but not verified → **2.2** (`trellis-check`)
@@ -66,7 +68,7 @@ Rules (full detail in `.trellis/workflow.md`):
 ## Step 5: Load the Specific Step
 
 ```bash
-python3 ./.trellis/scripts/get_context.py --mode phase --step <X.X> --platform codex
+python3 ./.trellis/scripts/get_context.py --mode phase --step <X.X> --platform <client>
 ```
 
 Follow the loaded instructions.
