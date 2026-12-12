@@ -27,6 +27,7 @@ PROTECTED_TARGETS = {
     ".trellis/.runtime", ".trellis/.template-hashes.json",
 }
 PROTECTED_PREFIXES = (".trellis/tasks/", ".trellis/workspace/")
+ANTIGRAVITY_ROOTS = (".agent", ".agents/agents", ".agents/hooks.json", ".agents/hooks")
 
 
 class InstallError(Exception):
@@ -342,12 +343,15 @@ def main(argv: list[str] | None = None) -> int:
     try:
         target = check_target(args.target)
         entries = read_manifest(repo_root)
-        # The standalone Overlay installer must not create a Kiro platform in
-        # projects initialized without --kiro. research-setup performs its own
-        # exact platform selection; this filter is only for install.sh.
-        if not (target / ".kiro/agents/trellis.json").is_file():
-            entries = [entry for entry in entries
-                       if ".kiro" not in entry["destination"].parts[:1]]
+        # Shared .agents/skills do not imply Antigravity registration.
+        for marker, roots in (
+            (".kiro/agents/trellis.json", (".kiro",)),
+            (".omp/extensions/trellis/index.ts", (".omp",)),
+            (".agent/workflows/start.md", ANTIGRAVITY_ROOTS),
+        ):
+            if not (target / marker).is_file():
+                entries = [entry for entry in entries if not any(
+                    entry["destination"].is_relative_to(root) for root in roots)]
         replace_paths = validate_copy_paths(args.replace, entries, "--replace")
         skip_paths = validate_copy_paths(args.skip, entries, "--skip")
         if replace_paths & skip_paths:

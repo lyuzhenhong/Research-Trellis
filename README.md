@@ -52,11 +52,12 @@ flowchart TB
 - **Pausing or switching agents ≠ task completion:** Ending a session or switching models keeps the task `in_progress`; finishing and archiving happen only after explicit researcher confirmation.
 
 ### 2. Role-Separated Native Research Subagents & De-bloated Context Hooks
-- **Three specialized subagent roles** across Claude Code, Codex, OpenCode, and Kiro:
+- **Three specialized subagent roles** across Claude Code, Codex, OpenCode, Kiro, Oh My Pi (OMP) and Antigravity clients with custom agents:
   - `trellis-research`: Read/search-only agent for project notes, run logs, and external papers; persists cited findings and evidence status to `{TASK_DIR}/research/*.md` without touching project code or notes.
   - `trellis-implement`: Executes only the approved derivation, simulation, or code step within `prd.md` limits (blocking unauthorized `git commit`/`push`, scope expansion, or unapproved high-cost production runs).
   - `trellis-check`: Independent verification agent auditing derivations (signs, units, limiting cases), literature provenance, and numerical stability/restart checks against `prd.md` and `.trellis/spec/research/core/index.md`—supporting heterogeneous model assignment (e.g., coding model for `implement`, reasoning model for `check`).
 - **End-to-end hook alignment:** Rewrites `workflow.md`, core Trellis skills, agent definitions, **and** the underlying subagent context-injection hooks (`.claude/hooks/inject-subagent-context.py`, `.codex/hooks/inject-subagent-context.py`, `.opencode/plugins/inject-subagent-context.js`, plus Kiro IDE 1.x / CLI V3 `v1` hooks) so subagents receive curated `implement.jsonl` / `check.jsonl` context without conflicting `Run lint and typecheck` or 7-section PR prompts.
+- **Optional Orca dispatch:** Ask the main session to delegate a particular role via Orca, e.g. “Use a Codex worker for implementation and an independent OMP worker for review.” The installed Orca `orchestration` skill handles supervision. No new task registry, event log or required Orca dependency.
 
 ### 3. Clean Boundary Between Trellis and Personal Research Skills
 - **Single source of truth for science:** Scientific assumptions, derivations, simulation contracts, and run logs stay in the project's own directories (without forcing `Phase_*` renaming or rigid mathematical templates).
@@ -64,7 +65,7 @@ flowchart TB
 
 ### 4. One-Command Transactional Multi-Platform Installer (`research-setup`)
 - **Off-project staged assembly (`init`, `add-agents`, `--dry-run`):** Stages Git initialization, personal skill installation (from `$HOME/skills` or `github:OWNER/REPO`, excluding `Archived/*` and protecting full personal `research-tree-markdown` over the bundled fallback), official Trellis 0.6.17 initialization, unused `00-bootstrap-guidelines` cleanup, and `.gitignore` audit before touching the target project.
-- **Independent platform selection & rollback safety:** Independently configures `--trellis-agents` and `--skills-agents` (defaulting to Claude Code, Codex, OpenCode, Factory Droid, Kiro, and Pi; also supporting Cursor, Devin, and Kilo Code), backed by SHA-256 preflight conflict checks and `.research-trellis-backups/` recovery receipts.
+- **Independent platform selection & rollback safety:** Independently configures `--trellis-agents` and `--skills-agents` (defaulting to Claude Code, Codex, OpenCode, Factory Droid, Kiro, and Pi; Cursor, Devin, Kilo Code, OMP and Antigravity are opt-in), backed by SHA-256 preflight conflict checks and `.research-trellis-backups/` recovery receipts.
 
 ### Quick Start
 
@@ -107,11 +108,12 @@ research-setup init /path/to/your-research-project
 - **暂停或换模型 ≠ 任务完成：** 结束会话或切换 Agent 时任务保持 `in_progress`；仅在研究者明确确认验收后才执行完成与归档流程。
 
 ### 2. 职责隔离的原生科研子代理与去冗余上下文 Hook
-- 在 Claude Code、Codex、OpenCode 与 Kiro 上提供三类原生科研子代理：
+- 在 Claude Code、Codex、OpenCode、Kiro、Oh My Pi（OMP）和支持自定义子代理的 Antigravity 上提供三类科研角色：
   - `trellis-research`：只读检索代理，查阅项目笔记、运行日志与外部文献，将带出处的调研结果与证据状态写入 `{TASK_DIR}/research/*.md`，不直接改动项目代码或主笔记。
   - `trellis-implement`：受控执行代理，严格在 `prd.md` 授权边界内执行获批的推导、模拟或代码步骤（拦截未授权的 `git commit` / `push`、擅自扩写研究范围或未批准的高成本大规模算例）。
   - `trellis-check`：独立审查代理，对照 `prd.md` 与 `.trellis/spec/research/core/index.md` 审计推导过程（正负号、量纲、对称性、极限情况）、文献溯源及数值稳定性／重启一致性，支持为 `implement` 与 `check` 分配异构模型（例如编码模型负责实现、强推理模型负责独立核查）。
 - **底层 Hook 端到端对齐：** 同步重写 `workflow.md`、核心 Trellis Skills、Agent 定义以及各平台子代理上下文注入 Hook（`.claude/hooks/inject-subagent-context.py`、`.codex/hooks/inject-subagent-context.py`、`.opencode/plugins/inject-subagent-context.js` 及 Kiro IDE 1.x / CLI V3 `v1` Hooks），使子代理精确接收 `implement.jsonl` / `check.jsonl` 上下文，彻底去除与科研冲突的 `Run lint and typecheck` 或七章节 PR 提示。
+- **按需使用 Orca：** 例如“用 Orca 让 Codex 实现，OMP 独立复核”。主会话按已安装的 `orchestration` Skill 派发，引用项目已有角色，并在交付后按 PRD 验收。仅在需要接力时把未结束的 Run、Task、Dispatch ID 和下一步写入 `handoff.md`。不安装 Orca 也可按原方式使用。
 
 ### 3. Trellis 与个人科研 Skills 的清晰边界
 - **单一科学事实源：** 科学假设、推导过程、模拟契约与运行日志保留在项目自有目录中，不强加固定 `Phase_*` 目录重命名或僵化的数学模板。
@@ -119,7 +121,7 @@ research-setup init /path/to/your-research-project
 
 ### 4. 一键事务化多平台安装与安全回滚（`research-setup`）
 - **离体暂存组装（`init`、`add-agents`、`--dry-run`）：** 在临时目录中完成 Git 初始化、个人 Skills 筛选安装（支持 `$HOME/skills` 或 `github:OWNER/REPO`，自动排除 `Archived/*` 并保护完整版个人 `research-tree-markdown` 不被内置简版覆盖）、官方 Trellis 0.6.17 初始化、`00-bootstrap-guidelines` 清理及 `.gitignore` 审计，校验通过后再写入目标项目。
-- **平台独立选择与回滚收据：** 支持独立指定 `--trellis-agents` 与 `--skills-agents`（默认启用 Claude Code、Codex、OpenCode、Factory Droid、Kiro、Pi，同时兼容 Cursor、Devin、Kilo Code），提供 SHA-256 预检冲突报告与 `.research-trellis-backups/` 恢复收据。
+- **平台独立选择与回滚收据：** 支持独立指定 `--trellis-agents` 与 `--skills-agents`，提供 SHA-256 预检冲突报告与 `.research-trellis-backups/` 恢复收据。
 
 ## 一键初始化
 
@@ -144,7 +146,7 @@ research-setup init /path/to/Research_Project
 
 将 [config.example.json](config.example.json) 复制到 `~/.config/research-setup/config.json` 后按需修改。也可通过 `XDG_CONFIG_HOME` 或 `--config /path/to/config.json` 选择配置位置。命令行覆盖同名字段，未设置的字段使用内建默认值。初次初始化的 `developer` 默认取本机用户名，已有项目的开发者身份保留。
 
-默认同时为 **Claude Code、Codex、OpenCode、Factory/Droid、Kiro、Pi** 初始化 Trellis 并安装个人 Skills；**Cursor、Devin、Kilo Code** 仍受支持，但不默认选中。Kiro 在 Trellis CLI 中的参数为 `kiro`，在 Skills CLI 中为 `kiro-cli`，两者指向同一个 Kiro 平台，并非重复安装。
+默认同时为 **Claude Code、Codex、OpenCode、Factory/Droid、Kiro、Pi** 初始化 Trellis 并安装个人 Skills；**Cursor、Devin、Kilo Code、OMP、Antigravity** 按需启用。Kiro 在 Trellis CLI 中的参数为 `kiro`，在 Skills CLI 中为 `kiro-cli`，两者指向同一个 Kiro 平台，并非重复安装。
 
 ```bash
 research-setup init . \
@@ -168,7 +170,7 @@ research-setup init . --dry-run \
 
 ### 平台标识与增补
 
-以下标识已通过本机 Trellis 0.6.17 和 Skills 1.8.1 的帮助、版本及实际安装核对。
+以下是 `research-setup` 的平台标识，适用于 Trellis 0.6.17 和 Skills 1.8.1。
 
 | 平台 | `--trellis-agents` / 官方 `init` 开关 | `--skills-agents` |
 | --- | --- | --- |
@@ -180,7 +182,9 @@ research-setup init . --dry-run \
 | Factory Droid | `droid` / `--droid` | `droid` |
 | Kilo Code | `kilo` / `--kilo` | `kilo` |
 | Kiro | `kiro` / `--kiro` | `kiro-cli` |
+| Google Antigravity App / CLI / IDE | `antigravity` / `--antigravity` | `antigravity` |
 | Pi | `pi` / `--pi` | `pi` |
+| Oh My Pi | `omp` / `--omp` | `omp`（转为 Skills CLI 的 `universal`） |
 
 ```bash
 research-setup add-agents . \
@@ -190,7 +194,18 @@ research-setup add-agents . \
 
 `add-agents` 仅处理显式指定的一侧或两侧。Trellis 增补通过 0.6.17 的官方平台注册路径执行。上游在空任务目录会回退到完整初始化，因而增补在临时目录中调用。预检比对已有平台注册、模板哈希和新平台文件，任务、Journal 和 Handoff 均在增补写入范围之外。它在临时目录用同版官方解析器读取项目的配置、科研 Spec 和 Workflow，检查 `packages` 和 `phase`。超出范围的写入、文件冲突或解析失败会中止安装。Trellis 0.6.17 之外的版本需要重新验证兼容性。
 
-报告分别记录 Trellis 平台注册、科研 Overlay 文件校验和实际客户端验证状态。Claude Code、Codex、OpenCode 和 Kiro 有平台专用科研 Overlay。Kiro IDE 1.x 与 Kiro CLI V3 共用 `.kiro/skills/` 的个人 Skills；Kiro 的主要 Agent、科研 Skills 和独立的 v1 Hooks 配置由 Overlay 修复官方 Trellis 0.6.17 的旧版 Kiro 配置。Kiro CLI 2.x 的旧 Agent Hook 语法不作为此修复的验证目标。Cursor、Devin、Factory、Kilo、Pi 的平台级配置沿用上游，Pi 可读取共享科研 Skills。安装时的文件与 Trellis 上下文检查不会运行客户端会话，各平台的 Hook 注入、Agent dispatch 与 Handoff 接力仍需在客户端实测。
+报告分别记录 Trellis 平台注册、科研 Overlay 文件校验和实际客户端验证状态。Claude Code、Codex、OpenCode、Kiro、OMP 和 Antigravity 有平台专用科研 Overlay。Kiro IDE 1.x 与 Kiro CLI V3 共用 `.kiro/skills/` 的个人 Skills；Kiro 的主要 Agent、科研 Skills 和独立的 v1 Hooks 配置由 Overlay 修复官方 Trellis 0.6.17 的旧版 Kiro 配置。Kiro CLI 2.x 的旧 Agent Hook 语法不作为此修复的验证目标。Cursor、Devin、Factory、Kilo、Pi 的平台级配置沿用上游，Pi 可读取共享科研 Skills。安装时的文件与 Trellis 上下文检查不会运行客户端会话，各平台的 Hook 注入、Agent dispatch 与 Handoff 接力仍需在客户端实测。
+
+### Oh My Pi（OMP）与已有项目升级
+
+OMP 和 Pi 是独立平台。`research-setup init . --trellis-agents omp --skills-agents omp` 保留上游 `.omp/extensions/trellis/index.ts`，将科研角色、命令和 Skills 安装到 `.omp/`。个人 Skills 通过 Skills 1.8.1 的 `universal` 安装到 `.agents/skills/`，不注册 Pi。只增补 OMP、沿用已有个人 Skills 时：
+
+```bash
+research-setup add-agents . --trellis-agents omp --dry-run
+research-setup add-agents . --trellis-agents omp
+```
+
+`add-agents` 不更新已有工作流。要让旧项目获得 Orca 路由，先对照新版 `overlay/.trellis/workflow.md` 审阅本地差异；以原有平台列表运行 `init --dry-run`，仅对已审阅的冲突逐项传 `--replace`，或手工合并。不要覆盖项目定制。接力时使用 `/trellis-continue`，OMP 的步骤查询使用 `--platform omp`。
 
 ### 预览、冲突与恢复
 
@@ -293,7 +308,7 @@ python3 -B -m unittest discover -s tests -v
 RESEARCH_SETUP_LIVE=1 python3 -B -m unittest discover -s tests -v
 ```
 
-测试只使用临时项目，包含源文件与 Hook 语法检查、研究资料哈希、现有任务保护、网络失败模拟和写入回滚。集成用例覆盖九平台注册、Skills 复制与项目内链接，以及在自定义工作流上增补平台。
+测试只使用临时项目，包含源文件与 Hook 语法检查、研究资料哈希、现有任务保护、网络失败模拟和写入回滚。集成用例覆盖平台注册、Skills 复制与项目内链接，以及在自定义工作流上增补平台。
 
 升级 Trellis 时先执行 `trellis update --dry-run`。对本仓库维护的 Workflow、Agents、Skills、Commands 和三个 Hook 选择保留，或输出 `.new` 后逐项合并；不要用 `--force` 或另选 workflow 覆盖科研定制。官方 runtime 与本模板的兼容性需要重新测试：检查版本、Hook 注入协议和平台路由、`packages`/`phase`、接力与冲突备份，再更新安装器的版本与基线清单。不得仅修改版本号就声明兼容。
 
@@ -304,3 +319,67 @@ RESEARCH_SETUP_LIVE=1 python3 -B -m unittest discover -s tests -v
 Kiro 官方启动命令是 `kiro-cli`（不是 `kiro-code`）。在 Kiro IDE 打开已信任的项目，或从项目根目录运行 `kiro-cli --v3`；在 CLI 使用 `/config skills`、`/config hooks` 查看是否读到项目级 Skills 和两个科研 Hooks，在 IDE 的 Agent Steering & Skills、Agent Hooks 面板核对。主 Agent 可选择 `trellis`；也可直接使用默认 Agent（项目 `AGENTS.md` 和 standalone Hooks 会提供核心工作流）。尝试 `/trellis-start`，或要求读取 `.trellis/workflow.md` 和当前 `handoff.md`。这不等于已经真实测试子 Agent 的派发与接力；首次使用请单独做客户端冒烟测试。
 
 `.kiro/hooks/research-trellis.json` 使用 Kiro IDE 1.x / CLI V3 的 `version: v1`、`SessionStart` 与 `UserPromptSubmit` 事件。IDE 1.4.86 用工作区设置覆盖旧 `.kiro.hook` 文件内的 `enabled` 字段，因此 `trellis-workflow-state.kiro.hook` 采用手动触发的空操作。科研 Agent 通过独立 Hook 文件加载上下文。已有修改过的同名文件会触发指纹冲突，先用 `--dry-run` 检查。
+
+
+### Google Antigravity (App / CLI / IDE, optional)
+
+Research-Trellis supports clients with **Antigravity custom agents** as an opt-in platform while retaining
+the pinned official Trellis **0.6.17**. Upstream `trellis init --antigravity`
+registers `.agent/workflows/` and `.agent/skills/`. Both legacy and shared
+entry points use the same research templates so discovery order cannot select
+the stock software workflow on a fresh installation. The research Overlay
+adds modern project-level `.agents/agents/trellis-{research,implement,check}.md`,
+`.agents/hooks.json` and `.agents/hooks/research_trellis_context.py`.
+The standard `.agents/skills/` directory holds Trellis and personal research
+Skills; no duplicate `.agent/skills/` copies of personal Skills are needed.
+
+For a fresh project (replace `.` with the project path):
+
+```bash
+research-setup init . --dry-run \
+  --trellis-agents codex,opencode,antigravity \
+  --skills-agents codex,opencode,antigravity
+research-setup init . \
+  --trellis-agents codex,opencode,antigravity \
+  --skills-agents codex,opencode,antigravity
+```
+
+For an **already initialized** Research-Trellis project:
+
+```bash
+research-setup add-agents . --dry-run \
+  --trellis-agents antigravity --skills-agents antigravity
+research-setup add-agents . \
+  --trellis-agents antigravity --skills-agents antigravity
+```
+
+Review the dry-run and any conflict before applying. The installer preserves
+existing tasks, research records, other platform configurations and personal
+Skills. The manual `install.sh` path requires first registering Antigravity via
+`trellis init --antigravity`; it does not create Antigravity native agents
+or hooks if the platform was not registered. It does not modify existing managed instructions silently. Adding the
+Antigravity platform does **not** enable Trellis Channel.
+
+Antigravity recognizes `AGENTS.md` and `.agents/skills/`. Start by selecting
+the project and invoking `/trellis-start`, or ask the agent to read
+`.trellis/workflow.md`. For a takeover use `/trellis-continue` and the
+existing task `handoff.md`. In Antigravity CLI inspect `/skills`, `/agents`,
+and `/hooks`; in Antigravity IDE use the Customizations panel.
+The three custom agents live under `.agents/agents/`; when delegating, start
+the prompt with `Active task: .trellis/tasks/<task>` because Antigravity does
+not provide the Trellis child-context-injection hook. When native dispatch
+is unavailable, use `trellis-before-dev` and the `trellis-check` skill inline
+unless an independent worker is required. The hook gives the main agent a
+`TRELLIS_CONTEXT_ID=antigravity-<conversationId>` prefix to use for **each**
+Trellis shell command; it cannot export variables into the parent process.
+Use `--platform antigravity` for phase steps. The hook reads the current
+task and workflow reminder, not Git history. It never starts or closes tasks.
+
+**Verification boundary:** File/template and hook-contract tests do not
+constitute end-to-end verification in an installed Antigravity client. Confirm
+discovery, dispatch, hooks and cross-client handoff on your own Antigravity
+version before relying on it for production research. Antigravity 1.x / legacy
+surfaces may differ. See the official
+[Antigravity Skills](https://antigravity.google/docs/skills/),
+[Custom subagents](https://antigravity.google/docs/subagents/),
+and [Hooks](https://antigravity.google/docs/hooks/) documentation.

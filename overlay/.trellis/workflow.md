@@ -155,7 +155,7 @@ Research workspace note: durable scientific content (derivations, literature not
 
 - Note edits, Q&A and small changes: no Trellis task is needed; do not ask every turn.
 - Multi-session work packages, substantial literature or derivation projects, production runs, or staged research deliverables: ask whether you may create a Trellis task and enter planning. If the user says no, do not do broad inline work; explain, clarify scope, or suggest a smaller split.
-- "Take over / continue `<task>`": run `python3 ./.trellis/scripts/task.py start <task>`, read `<task>/handoff.md` first, check `git status` / `git log` since the handoff time, report done / unverified / next, then continue.
+- "Take over / continue `<task>`": for `planning`, resume planning without starting. For `in_progress`, run `python3 ./.trellis/scripts/task.py start <task>`, read `<task>/handoff.md` first, check Git and running jobs (including pending Orca dispatches), report done / unverified / next, then continue.
 - User approval to create a task is not approval to start execution. Planning still happens first.
 - Pausing, switching agents or ending a session is not task completion: refresh `handoff.md`, keep status `in_progress`, and do not run `task.py finish`, archive or `/trellis:finish-work`.
 
@@ -181,7 +181,7 @@ Create new children with `task.py create "<title>" --slug <name> --parent <paren
 [workflow-state:no_task]
 No active task. Note edits, Q&A and small changes need no Trellis task; just do them.
 Multi-session work package, production run or derivation deliverable: ask the user if you can create a Trellis task and enter the planning phase. If the user says no, explain, clarify scope, or suggest a smaller split.
-User says take over / continue `<task>`: run `task.py start <task>`, read `<task>/handoff.md` first, check git and running jobs, report done / unverified / next, then continue. Do not create a duplicate task.
+User says take over / continue `<task>`: resume planning if not approved. For `in_progress`, run `task.py start <task>`, read `<task>/handoff.md` first, check Git, running jobs and pending workers, report done / unverified / next, then continue. Do not create a duplicate task.
 [/workflow-state:no_task]
 
 <!-- Per-turn breadcrumb: shown when the active task record cannot be read. -->
@@ -196,7 +196,7 @@ Preserve existing task fields and artifacts. If the correct status cannot be det
 - 1.0 Create task `[required · once]` (only after task-creation consent)
 - 1.1 Requirement exploration `[required · repeatable]` (`prd.md`; complex tasks also need `design.md` + `implement.md`)
 - 1.2 Research `[optional · repeatable]`
-- 1.3 Configure context `[required · once]` — Claude Code, Cursor, OpenCode, Codex, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, ZCode, Snow, Reasonix, Grok, Kimi Code (sub-agent-dispatch platforms only; inline platforms skip)
+- 1.3 Configure context `[required · once]` — sub-agent dispatch (including OMP, Antigravity custom agents and Orca); inline-only tasks without manifests skip
 - 1.4 Activate task `[required · once]` (review gate, then `task.py start`; status → in_progress)
 - 1.5 Completion criteria
 
@@ -219,7 +219,7 @@ Sub-agent mode: curate `implement.jsonl` and `check.jsonl` before start (`.trell
 Load `trellis-brainstorm`; stay in planning.
 Default: `prd.md` is enough (goal, scope, authorization limits, acceptance criteria, relevant project records). Complex (consequential research-code changes, long calculations, staged gates): finish `prd.md`, `design.md`, and `implement.md`; ask for review before `task.py start`.
 Multi-deliverable scope: consider a parent task plus independently verifiable child tasks; dependencies must be written in child artifacts, not implied by tree position.
-Inline mode: skip jsonl curation; Phase 2 reads artifacts/specs via `trellis-before-dev`.
+Inline mode: use `trellis-before-dev` for Phase 2. Curate both manifests if seeded or if using Orca for execution or review.
 [/workflow-state:planning-inline]
 
 ### Phase 2: Execute
@@ -235,11 +235,18 @@ Inline mode: skip jsonl curation; Phase 2 reads artifacts/specs via `trellis-bef
 
 Sub-agent dispatch protocol applies to all platforms and all sub-agents, including native Codex `SubagentStart` context injection with child-side pull fallback, class-2 Gemini/Qoder/Copilot/Reasonix/Trae/Grok/Kimi Code, hook-backed ZCode/Snow, and `trellis-research`: every dispatch prompt starts with `Active task: <task path from task.py current>` before role-specific instructions. On Grok Build, use `spawn_subagent` with `subagent_type` set to the Trellis agent name (e.g. `trellis-implement`). On Kimi Code, dispatch the built-in `coder` / `explore` sub-agent with the matching `.kimi-code/skills/trellis-<role>/SKILL.md` instructions.
 
+### Optional Orca dispatch
+
+- Keep the client's native or inline default. For requested Orca workers, a different client or external supervision, the main session uses the installed `orchestration` Skill **instead of** native dispatch for that step. If unavailable, report the blocker; never silently substitute or launch both. Workers do not delegate.
+- Before launch confirm the authorized step, compute limits and intended Run. Start the brief with `Active task: <path>` and reference the installed `trellis-research`, `trellis-implement` or `trellis-check` role file (include its instructions if inaccessible). Load missing role context from disk; never assume native hooks or permissions carry over. The main session alone updates Trellis state, commits and archives.
+- Specify deliverables, checks, exclusive write paths including caches, and whether a stop condition affects one item or the whole step. Isolate review outputs. Serialize conflicting writes.
+- `worker_done` is not acceptance. Check the delivered revision and evidence against the PRD before proceeding. On interruption check the worker, live jobs and disk checkpoint before retrying. For pending work record the actual Run/Task/Dispatch IDs and next step in `handoff.md`. Existing approval, research records and closure rules apply.
+
 [workflow-state:in_progress]
-Tools: `trellis-implement` / `trellis-research` are sub-agent types only (Task/Agent tool, NOT Skill; there is no skill by these names). `trellis-update-spec` is a skill. `trellis-check` exists as both; prefer the Agent form when verifying after code changes.
+Tools: `trellis-implement` / `trellis-research` are roles, not Skills. `trellis-check` exists as both; prefer an independent agent for verification. Use native dispatch (OMP `task`, Antigravity `invoke_subagent`) or the requested Orca route. `trellis-update-spec` is a skill.
 Flow: execute (`trellis-implement`) -> verify (`trellis-check` against prd acceptance criteria) -> 3.3 write results back to the research-tree and refresh `handoff.md` (`trellis-update-spec` only for a new project-wide principle) -> commit (Phase 3.4). `/trellis:finish-work` only when the user confirms the research task is complete.
 Checkpoint: after a result-bearing calculation, derivation, analysis, or research-software step finishes or fails, before launching a long job, and before pausing or switching agents, update the relevant project research record first, then overwrite `handoff.md`. Pausing is not completion: keep status `in_progress`. Run task-appropriate checks; do not impose blanket lint/type-check gates.
-Main-session default: dispatch implement/check sub-agents. Sub-agent self-exemption: if already running as `trellis-implement`, do NOT spawn another `trellis-implement` or `trellis-check`; if already running as `trellis-check`, do NOT spawn another `trellis-check` or `trellis-implement`. Dispatch is main session only.
+Main session only: dispatch implement/check sub-agents by default; for external workers follow “Optional Orca dispatch” in `.trellis/workflow.md`. Already dispatched? Execute only your assigned role; never spawn another worker.
 Dispatch prompt starts with `Active task: <task path from task.py current>`. Read context: jsonl entries -> `prd.md` -> `design.md if present` -> `implement.md if present`.
 [/workflow-state:in_progress]
 
@@ -251,7 +258,7 @@ Dispatch prompt starts with `Active task: <task path from task.py current>`. Rea
 [workflow-state:in_progress-inline]
 Flow: `trellis-before-dev` -> execute (run / derive / edit) -> verify (`trellis-check` against prd acceptance criteria) -> 3.3 write results back to the research-tree and refresh `handoff.md` (`trellis-update-spec` only for a new project-wide principle) -> commit (Phase 3.4). `/trellis:finish-work` only when the user confirms the research task is complete.
 Checkpoint: after a result-bearing calculation, derivation, analysis, or research-software step finishes or fails, before launching a long job, and before pausing or switching agents, update the relevant project research record first, then overwrite `handoff.md`. Pausing is not completion: keep status `in_progress`. Run task-appropriate checks; do not impose blanket lint/type-check gates.
-Do not dispatch implement/check sub-agents in inline mode.
+Do not dispatch native implement/check sub-agents in inline mode. For explicitly requested external workers follow “Optional Orca dispatch” in `.trellis/workflow.md` instead of duplicating the step.
 Read context: `handoff.md if present` -> `prd.md` -> `design.md if present` -> `implement.md if present`, plus relevant spec/research loaded by skills.
 [/workflow-state:in_progress-inline]
 
@@ -287,21 +294,21 @@ Work committed. Run `/trellis:finish-work` only if the user confirms the researc
 
 When a user request matches one of these intents inside an active task, route first, then load the detailed phase step if needed.
 
-[Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
+[Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, Antigravity, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
 
 - Planning or unclear requirements -> `trellis-brainstorm`.
 - `in_progress` implementation/check -> dispatch `trellis-implement` / `trellis-check`.
 - Repeated debugging -> `trellis-break-loop`; spec updates -> `trellis-update-spec`.
 
-[/Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
+[/Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, Antigravity, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
 
-[codex-inline, Kilo, Antigravity, Devin, DeepSeek Harness]
+[codex-inline, Kilo, Devin, DeepSeek Harness]
 
 - Planning or unclear requirements -> `trellis-brainstorm`.
 - Before editing -> `trellis-before-dev`; after editing -> `trellis-check`.
 - Repeated debugging -> `trellis-break-loop`; spec updates -> `trellis-update-spec`.
 
-[/codex-inline, Kilo, Antigravity, Devin, DeepSeek Harness]
+[/codex-inline, Kilo, Devin, DeepSeek Harness]
 
 ### Guardrails
 
@@ -369,7 +376,9 @@ Return to this step whenever requirements change and revise the relevant artifac
 
 Research can happen at any time during requirement exploration. It covers the project's existing notes, data and code, plus any available tools (MCP servers, skills, web search, etc.) for literature, data sources and documentation.
 
-[Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
+For an authorized external researcher follow “Optional Orca dispatch” instead of the native step below.
+
+[Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, Antigravity, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
 
 Spawn the research sub-agent:
 
@@ -377,13 +386,13 @@ Spawn the research sub-agent:
 - **Task description**: Research <specific question>
 - **Key requirement**: Research output MUST be persisted to `{TASK_DIR}/research/`
 
-[/Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
+[/Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, Antigravity, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
 
-[codex-inline, Kilo, Antigravity, Devin, DeepSeek Harness]
+[codex-inline, Kilo, Devin, DeepSeek Harness]
 
 Do the research in the main session directly and write findings into `{TASK_DIR}/research/`. `codex-inline` is the explicit mode that keeps work in the main session.
 
-[/codex-inline, Kilo, Antigravity, Devin, DeepSeek Harness]
+[/codex-inline, Kilo, Devin, DeepSeek Harness]
 
 **Research artifact conventions**:
 - One file per research topic (e.g. `research/density-track-sources.md`)
@@ -396,11 +405,11 @@ Brainstorm and research can interleave freely — pause to research a technical 
 
 #### 1.3 Configure context `[required · once]`
 
-[Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
+[Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, Antigravity, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
 
-Curate `implement.jsonl` and `check.jsonl` so the Phase 2 sub-agents get the right research context. These files were seeded on `task create` with a single self-describing `_example` line; your job here is to fill in real entries.
+Curate `implement.jsonl` and `check.jsonl` so Phase 2 workers get the right research context. `task.py add-context` creates missing manifests (notably on Antigravity-only projects).
 
-**Location**: `{TASK_DIR}/implement.jsonl` and `{TASK_DIR}/check.jsonl` (already exist).
+**Location**: `{TASK_DIR}/implement.jsonl` and `{TASK_DIR}/check.jsonl`.
 
 **Format**: one JSON object per line — `{"file": "<path>", "reason": "<why>"}`. Paths are repo-root relative.
 
@@ -442,13 +451,13 @@ Ready gate: both `implement.jsonl` and `check.jsonl` must contain at least one r
 
 Skip this step only when both files already have real curated entries.
 
-[/Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
+[/Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, Antigravity, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
 
-[codex-inline, Kilo, Antigravity, Devin, DeepSeek Harness]
+[codex-inline, Kilo, Devin, DeepSeek Harness]
 
-Skip this step. Context is loaded directly by the `trellis-before-dev` skill in Phase 2.
+For inline work use `trellis-before-dev` in Phase 2. If manifests were seeded or Orca will execute or check the step, curate both with `task.py add-context` before start.
 
-[/codex-inline, Kilo, Antigravity, Devin, DeepSeek Harness]
+[/codex-inline, Kilo, Devin, DeepSeek Harness]
 
 #### 1.4 Activate task `[required · once]`
 
@@ -475,11 +484,11 @@ If `task.py start` errors with a session-identity message (no context key from h
 | `design.md` exists (complex tasks) | ✅ |
 | `implement.md` exists (complex tasks) | ✅ |
 
-[Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
+[Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, Antigravity, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
 
 | `implement.jsonl` and `check.jsonl` each contain at least one real curated entry (seed row does not count) | ✅ |
 
-[/Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
+[/Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, Antigravity, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
 
 ---
 
@@ -489,7 +498,9 @@ Goal: execute the reviewed plan (2.1: runs, derivations or code) and verify it a
 
 #### 2.1 Implement `[required · repeatable]`
 
-[Claude Code, Cursor, OpenCode, codex-sub-agent, CodeBuddy, Droid, Pi, ZCode, Snow, Oh My Pi]
+For external execution follow “Optional Orca dispatch” with `trellis-implement` instead of the native step below.
+
+[Claude Code, Cursor, OpenCode, codex-sub-agent, CodeBuddy, Droid, Pi, ZCode, Snow]
 
 Spawn the implement sub-agent:
 
@@ -502,7 +513,7 @@ The platform hook/plugin auto-handles:
 - Injects `prd.md`, `design.md` if present, and `implement.md` if present
 - For Codex, `SubagentStart` supplies native context injection; the agent profile keeps child-side loading as the fallback
 
-[/Claude Code, Cursor, OpenCode, codex-sub-agent, CodeBuddy, Droid, Pi, ZCode, Snow, Oh My Pi]
+[/Claude Code, Cursor, OpenCode, codex-sub-agent, CodeBuddy, Droid, Pi, ZCode, Snow]
 
 [Gemini, Qoder, Copilot, Reasonix, Trae, Grok, Kimi Code]
 
@@ -518,7 +529,7 @@ The pull-based sub-agent definition auto-handles the context load requirement:
 
 [/Gemini, Qoder, Copilot, Reasonix, Trae, Grok, Kimi Code]
 
-[Kiro]
+[Kiro, Oh My Pi, Antigravity]
 
 Spawn the implement sub-agent:
 
@@ -527,9 +538,9 @@ Spawn the implement sub-agent:
 - **Dispatch prompt guard**: Start with `Active task: <task path>`, then tell the spawned agent it is already the `trellis-implement` sub-agent and must execute the reviewed step directly.
 - **Context**: The sub-agent reads `handoff.md`, `prd.md`, optional `design.md` and `implement.md`, and `implement.jsonl` with its referenced files. If the client cannot dispatch a sub-agent, load `trellis-before-dev` and execute the reviewed step in the main session.
 
-[/Kiro]
+[/Kiro, Oh My Pi, Antigravity]
 
-[codex-inline, Kilo, Antigravity, Devin, DeepSeek Harness]
+[codex-inline, Kilo, Devin, DeepSeek Harness]
 
 1. Load the `trellis-before-dev` skill to read project guidelines
 2. Read `{TASK_DIR}/prd.md`, then `design.md` if present, then `implement.md` if present
@@ -537,11 +548,13 @@ Spawn the implement sub-agent:
 4. Execute the runs, derivations or code changes per reviewed artifacts
 5. Run the checks named in the `prd.md` acceptance criteria and relevant project documentation
 
-[/codex-inline, Kilo, Antigravity, Devin, DeepSeek Harness]
+[/codex-inline, Kilo, Devin, DeepSeek Harness]
 
 #### 2.2 Quality check `[required · repeatable]`
 
-[Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
+For external review follow “Optional Orca dispatch” with an independent `trellis-check` worker instead of the native step below. Respect report-only scopes even for mechanical fixes.
+
+[Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, Antigravity, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
 
 Spawn the check sub-agent:
 
@@ -555,9 +568,9 @@ The check agent's job:
 - Run the tests named in the acceptance criteria; auto-fix mechanical issues
 - Do not impose blanket lint/type-check gates unless required by the task or project
 
-[/Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
+[/Claude Code, Cursor, OpenCode, codex-sub-agent, Kiro, Gemini, Qoder, CodeBuddy, Copilot, Droid, Pi, Oh My Pi, Antigravity, ZCode, Snow, Reasonix, Trae, Grok, Kimi Code]
 
-[codex-inline, Kilo, Antigravity, Devin, DeepSeek Harness]
+[codex-inline, Kilo, Devin, DeepSeek Harness]
 
 Load the `trellis-check` skill and verify per its guidance, using the Quality Check in `.trellis/spec/research/core/index.md`:
 - `prd.md` acceptance criteria
@@ -566,7 +579,7 @@ Load the `trellis-check` skill and verify per its guidance, using the Quality Ch
 
 If issues are found → fix → re-check, until green.
 
-[/codex-inline, Kilo, Antigravity, Devin, DeepSeek Harness]
+[/codex-inline, Kilo, Devin, DeepSeek Harness]
 
 **Final pass (before Phase 3.4 commit)**: the last 2.2 of a task re-checks the whole task against every `prd.md` acceptance criterion, not just the latest chunk, and lists unmet criteria honestly.
 

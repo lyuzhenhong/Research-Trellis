@@ -1,0 +1,29 @@
+name: Research-Trellis offline tests
+
+on:
+  push:
+    branches: ['feat/antigravity-research-workflow']
+  pull_request:
+    branches: [main]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.20.0'
+      - name: Install pinned upstream Trellis for integration tests
+        run: npm install --global @mindfoldhq/trellis@0.6.17
+      - name: Validate Python and manifest contracts (no live model calls)
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Live Trellis Antigravity init and add-agent smoke tests (no Skills download)
+        run: RESEARCH_SETUP_LIVE=1 python3 -B -m unittest discover -s tests -p 'test_antigravity_support.py' -v
+      - name: OMP registration, shared Skills and conflict handling
+        run: RESEARCH_SETUP_LIVE=1 python3 -B -m unittest discover -s tests -p 'test_setup_research.py' -k test_omp -v

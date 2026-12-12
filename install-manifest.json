@@ -865,6 +865,120 @@
     {
       "source": "overlay/.kiro/skills/trellis-start/SKILL.md",
       "destination": ".kiro/skills/trellis-start/SKILL.md"
+    },
+    {
+      "source": "overlay/.agents/agents/trellis-implement.md",
+      "destination": ".agents/agents/trellis-implement.md"
+    },
+    {
+      "source": "overlay/.agents/agents/trellis-check.md",
+      "destination": ".agents/agents/trellis-check.md"
+    },
+    {
+      "source": "overlay/.agents/agents/trellis-research.md",
+      "destination": ".agents/agents/trellis-research.md"
+    },
+    {
+      "source": "overlay/.agents/hooks.json",
+      "destination": ".agents/hooks.json"
+    },
+    {
+      "source": "overlay/.agents/hooks/research_trellis_context.py",
+      "destination": ".agents/hooks/research_trellis_context.py"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-start/SKILL.md",
+      "destination": ".agent/workflows/start.md",
+      "upstream_sha256": "ff3653188c5bc76be68272ec504fe9b1b5a908d34b8cdb878c692f5f1aee160d"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-continue/SKILL.md",
+      "destination": ".agent/workflows/continue.md",
+      "upstream_sha256": "acab386e55b35217d42eae6ecb5fcafae22caeb6779cd9cb1f28435371918d8c"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-finish-work/SKILL.md",
+      "destination": ".agent/workflows/finish-work.md",
+      "upstream_sha256": "d23e96116cd24ea156ab582255792fe5e37338c9702df15ce46f07b584fee14d"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-before-dev/SKILL.md",
+      "destination": ".agent/skills/trellis-before-dev/SKILL.md",
+      "upstream_sha256": "00c9d1c83bc318e91b27a019bc954c2957cfad907ff20d854b596f16cad2c0f3"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-brainstorm/SKILL.md",
+      "destination": ".agent/skills/trellis-brainstorm/SKILL.md",
+      "upstream_sha256": "17d9bf209730c14f584eb97f38198d0683ad3f8da982d9a6e6d4e84c853f9a94"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-break-loop/SKILL.md",
+      "destination": ".agent/skills/trellis-break-loop/SKILL.md",
+      "upstream_sha256": "f5a93699832f29dee443b53c135a7459519b371f689af191d15c29e8ee5c7bde"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-check/SKILL.md",
+      "destination": ".agent/skills/trellis-check/SKILL.md",
+      "upstream_sha256": "dfb0600e95c19c7a83200465b6a92a5514ec9778ba4083efa881bed541cc74a8"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-update-spec/SKILL.md",
+      "destination": ".agent/skills/trellis-update-spec/SKILL.md",
+      "upstream_sha256": "e37452dee79e85511da5389f6e6a58ec08b947d6882312211e009c4a5a8e8d4e"
+    },
+    {
+      "source": "overlay/.omp/agents/trellis-implement.md",
+      "destination": ".omp/agents/trellis-implement.md",
+      "upstream_sha256": "0401d018cc24c0ca5285fca35fe493e8891a5f5fb06b595377508bed864dac34"
+    },
+    {
+      "source": "overlay/.omp/agents/trellis-check.md",
+      "destination": ".omp/agents/trellis-check.md",
+      "upstream_sha256": "6b9f25cea043374813692d99a216d3793c57a456bc32508c05c17d708c35dbb0"
+    },
+    {
+      "source": "overlay/.omp/agents/trellis-research.md",
+      "destination": ".omp/agents/trellis-research.md",
+      "upstream_sha256": "f1b9a2b15220540df637043b7d07c6cce6f2d333c197c765f856ff1d0579c01c"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-continue/SKILL.md",
+      "destination": ".omp/commands/trellis-continue.md",
+      "upstream_sha256": "c35d8fdd181c70fb8cf62f8f47453f57b0f59c8f23c63227a5a08639e501069f"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-finish-work/SKILL.md",
+      "destination": ".omp/commands/trellis-finish-work.md",
+      "upstream_sha256": "e81fc5df4a63aa44305fd040d588b5cd66e3b5fe26c6f7202bc7035685394da4"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-start/SKILL.md",
+      "destination": ".omp/skills/trellis-start/SKILL.md"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-before-dev/SKILL.md",
+      "destination": ".omp/skills/trellis-before-dev/SKILL.md",
+      "upstream_sha256": "00c9d1c83bc318e91b27a019bc954c2957cfad907ff20d854b596f16cad2c0f3"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-brainstorm/SKILL.md",
+      "destination": ".omp/skills/trellis-brainstorm/SKILL.md",
+      "upstream_sha256": "17d9bf209730c14f584eb97f38198d0683ad3f8da982d9a6e6d4e84c853f9a94"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-break-loop/SKILL.md",
+      "destination": ".omp/skills/trellis-break-loop/SKILL.md",
+      "upstream_sha256": "f5a93699832f29dee443b53c135a7459519b371f689af191d15c29e8ee5c7bde"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-check/SKILL.md",
+      "destination": ".omp/skills/trellis-check/SKILL.md",
+      "upstream_sha256": "dfb0600e95c19c7a83200465b6a92a5514ec9778ba4083efa881bed541cc74a8"
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-update-spec/SKILL.md",
+      "destination": ".omp/skills/trellis-update-spec/SKILL.md",
+      "upstream_sha256": "d975db7af166578488958751ae2c56edb827a68bddb569aa27acc3453f64e610"
     }
   ]
 }

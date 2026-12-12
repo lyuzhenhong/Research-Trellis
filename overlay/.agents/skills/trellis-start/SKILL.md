@@ -5,7 +5,7 @@ description: "Initializes a Trellis-managed research session: loads developer id
 
 # Start Session
 
-Initialize a Trellis-managed research session. This platform has no session-start hook, so load the equivalent compact context by following these steps.
+Load or refresh the session context. Use the current client's platform ID (`codex`, `pi`, `omp` or `antigravity`) for `<client>` below. If the session hook supplies a `TRELLIS_CONTEXT_ID` prefix, use it on each Trellis command.
 
 ---
 
@@ -37,12 +37,12 @@ cat .trellis/spec/research/core/index.md
 ## Step 4: Decide next action
 From Step 1 you know the current task and status.
 
-- **User names a task to take over or continue** → `python3 ./.trellis/scripts/task.py start <task>`, then load `trellis-before-dev` (reads `handoff.md` first) and continue from the recorded breakpoint.
+- **User names a task to take over or continue** → check its status. Bind an `in_progress` task with `python3 ./.trellis/scripts/task.py start <task>`, then load `trellis-before-dev` (reads `handoff.md` first). For `planning`, stay in Phase 1 until approved.
 - **Active task `planning` + no `prd.md`** → Phase 1.1. Load `trellis-brainstorm`.
 - **Active task `planning` + `prd.md` exists** → stay in Phase 1. PRD-only is the default; complex tasks (new/changed simulation code, long production runs, staged gates) need `design.md` + `implement.md`. Ask for review before `task.py start`.
 - **Active task `in_progress`** → load `trellis-before-dev`, read `handoff.md` if present, report done / unverified / next, then resume. Step detail if needed:
   ```bash
-  python3 ./.trellis/scripts/get_context.py --mode phase --step 2.1 --platform codex
+  python3 ./.trellis/scripts/get_context.py --mode phase --step 2.1 --platform <client>
   ```
 - **No active task** → note edits, Q&A and small changes need no task; do them. For a multi-session work package, production run or derivation deliverable, ask whether to create a Trellis task. If one of the active tasks in Step 1 already covers the request, propose resuming it instead.
 
